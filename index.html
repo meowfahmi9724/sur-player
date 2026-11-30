@@ -255,17 +255,16 @@ body[data-kid] nav button[data-t=ai],body[data-kid] nav button[data-t=prog],body
 #kidx{display:none}body[data-kid] #kidx{display:inline-block}
 #mood{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}#mood::-webkit-scrollbar{display:none}#mood button{flex:none;white-space:nowrap;padding:6px 12px;font-size:14px}
 #sur{display:none}
-#sbb{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 172px);z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
-#sbb>*{pointer-events:auto}
-#sbm{display:flex;gap:10px;align-items:center;max-width:min(80vw,310px);padding:8px 14px 8px 8px;border-radius:20px 20px 4px 20px;background:var(--mb);border:1px solid var(--ln);box-shadow:0 10px 30px rgba(0,0,0,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translateX(130%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s;color:var(--tx);cursor:pointer;touch-action:pan-x}
-#sbm.on{transform:none;opacity:1}
-#sbm img{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none}
+#sbm{position:fixed;left:0;top:0;z-index:60;display:flex;gap:10px;align-items:center;width:max-content;max-width:min(80vw,310px);padding:8px 14px 8px 8px;border-radius:20px;background:var(--mb);border:1px solid var(--ln);box-shadow:0 10px 30px rgba(0,0,0,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;pointer-events:none;color:var(--tx);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#sbm.on{opacity:1;pointer-events:auto}
+#sbm img{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none;pointer-events:none}
 #sbm b{display:block;font-size:14px;line-height:1.25}#sbm small{color:var(--mu);font-size:12px}
-#sbh{width:52px;height:52px;border-radius:50%;font-size:26px;background:var(--mb);border:1px solid var(--ln);box-shadow:0 6px 20px rgba(0,0,0,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#sbx{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);width:60px;height:60px;margin-left:-30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:.2s;z-index:61;pointer-events:none}
+#sbx.on{opacity:1;transform:scale(1)}#sbx.hot{background:#e5484d;transform:scale(1.25)}
 #sbf{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateY(100%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;color:var(--tx)}
 #sbf.on{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .sbhd{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px;margin-bottom:4px}.sbhd button{font-size:22px;padding:6px 12px}
-body:has(#full.open) #sbb,body[data-kid] #sbb{display:none!important}
+body:has(#full.open) #sbm,body[data-kid] #sbm,body[data-kid] #sbx{display:none!important}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="suraAv" viewBox="0 0 64 64"><clipPath id="svc"><circle cx="32" cy="32" r="32"/></clipPath><g clip-path="url(#svc)"><rect width="64" height="64" fill="#f3d9a0"/><circle cx="46" cy="15" r="7" fill="#1b1412"/><g fill="#fff"><circle cx="43" cy="9" r="1.8"/><circle cx="47" cy="8.5" r="1.8"/><circle cx="50.5" cy="11" r="1.8"/><circle cx="51" cy="15.5" r="1.8"/></g><g fill="#e7b416"><circle cx="43" cy="9" r=".6"/><circle cx="47" cy="8.5" r=".6"/><circle cx="50.5" cy="11" r=".6"/><circle cx="51" cy="15.5" r=".6"/></g><path d="M4 64C6 49 19 44 32 44C45 44 58 49 60 64Z" fill="#f8f2e4"/><path d="M13 50Q35 50 56 64L47 64Q33 56 15 54Z" fill="#c8102e"/><path d="M21 45Q18 56 22 64L28 64Q24 55 27 44Z" fill="#c8102e"/><path d="M23.5 46Q32 54 40.5 46L38 44L26 44Z" fill="#7a1f2b"/><path d="M27.5 34h9v9q-4.5 4.5-9 0z" fill="#c98a5e"/><path d="M26.5 40.5Q32 47 37.5 40.5" fill="none" stroke="#e0a82e" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="32" cy="25.5" rx="11" ry="13" fill="#d49a6a"/><circle cx="21" cy="29" r="1.6" fill="#e0a82e"/><circle cx="43" cy="29" r="1.6" fill="#e0a82e"/><path d="M20.5 29C16 6 48 6 43.5 29C42.5 23 38 19.5 32 19.5C26 19.5 21.5 23 20.5 29Z" fill="#1b1412"/><path d="M32 12.5L32 19.6" stroke="#d49a6a" stroke-width="1.1" stroke-linecap="round"/><circle cx="32" cy="22.4" r="1.3" fill="#c8102e"/></g></symbol></defs></svg>
 <header><h1>সুর<span>.</span></h1><span class="hr"><button id="kidx" class="ibs">🔒 চাইল্ড মোড</button><button id="inst" class="ibs" hidden>📲 অ্যাপ ইনস্টল</button><button class="ib" data-t="set" aria-label="সেটিং"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 3a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 3h4l.4-3a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.500a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button></span></header>
 
@@ -483,7 +482,7 @@ $('#lf').onchange=e=>{const fs=[...e.target.files];e.target.value='';addFiles(fs
 $('#lfd').onchange=e=>{const fs=[...e.target.files];e.target.value='';addFiles(fs)};
 $('#lib').onclick=()=>$('#lf').click();
 $('#myph').onclick=async()=>{if(NATIVE&&await nativeLib())return;const n=(await dbx('get')).length;
- sh('📱 নিজের ফোনের গান',[[n?'▶ সেভ করা গান শুনুন ('+bn(n)+'টি)':'এখনো কোনো গান সেভ নেই',()=>{if(n){show('home');loadLib()}else toast('আগে “নতুন গান যোগ করুন” চাপুন')}],['➕ নতুন গান যোগ করুন',()=>$('#lf').click()],['📂 ফোল্ডার থেকে যোগ করুন',()=>$('#lfd').click()],['বন্ধ']])};
+ sh('📱 নিজের ফোনের গান',[[n?'▶ সেভ করা গান শুনুন ('+bn(n)+'টি)':'এখনো কোনো গান সেভ নেই',()=>{if(n){show('home');loadLib()}else toast('আগে “নতুন গান যোগ করুন” চাপুন')}],['➕ নতুন গান যোগ করুন',()=>$('#lf').click()],['📂 ফোল্ডার থেকে যোগ করুন',()=>$('#lfd').click()]].concat(n?[]:[['ℹ️ আগে যোগ করা গান কেন নেই?',()=>toast('গান প্রতিটি ওয়েব-ঠিকানায় আলাদা সেভ হয়। আগে অন্য ঠিকানা/ফাইল থেকে খুলে যোগ করলে এখানে আসবে না। এই ঠিকানায় একবার যোগ করুন।')]]).concat([['বন্ধ']]))};
 let shuf=false;$('#shf').onclick=()=>{shuf=!shuf;$('#shf').classList.toggle('on',shuf);toast(shuf?'শাফল চালু':'শাফল বন্ধ');if(shuf&&list.length&&!cur){q=list.slice();play(Math.random()*q.length|0)}};
 /* প্লে + YouTube */
 const ytw=$('#ytw');let ytp,yq,ytst=0,ytfrom=0;$('#ytx').onclick=()=>{try{ytp&&ytp.pauseVideo&&ytp.pauseVideo()}catch{}ytw.classList.add('hid')};
@@ -816,7 +815,7 @@ async function aiCmd(t){
   a.volume=v;$('#vol').value=v;try{tvv.volume=v;ytp&&ytp.setVolume&&ytp.setVolume(v*100)}catch{}return 'ভলিউম '+bn(Math.round(v*100))+' শতাংশ।'}
  /* মুড থেকে প্লেলিস্ট */
   const mk=moodOf(t);if(mk&&/গান|শুনতে|শুনব|শোনাও|বাজাও|লাগাও|চাই|মন\s|লাগছে|ভালো\s*নেই|প্লেলিস্ট/.test(t)&&!/টিভি|রেডিও|মুভি|সিনেমা|ভলিউম|থিম/.test(t)){
-   const qs=MOODS[mk][1];try{const r=await yt(qs[Math.floor(Math.random()*qs.length)]);if(r.length){S('um',{k:mk,ts:Date.now()});q=r.slice();play(0);surShelf();return MOODS[mk][0]+' মুডের গান সাজিয়ে চালু করলাম। হোমেও রেখে দিয়েছি।'}}catch{}}
+   const qs=MOODS[mk][1];try{const r=await yt(qs[Math.floor(Math.random()*qs.length)]);if(r.length){S('um',{k:mk,ts:Date.now()});q=r.slice();play(0);surShelf(1);return MOODS[mk][0]+' মুডের গান সাজিয়ে চালু করলাম। হোমেও রেখে দিয়েছি।'}}catch{}}
   /* ডেইলি ব্রিফ */
   if(/ডেইলি\s*ব্রিফ|ব্রিফ|সকালের\s*খবর|সুপ্রভাত|good\s*morning|daily\s*brief/i.test(t))return await brief();
   /* প্লেয়ার কন্ট্রোল */
@@ -1023,30 +1022,42 @@ function phLog(t){try{const a=String(t.ar||'').split(' · ')[0].trim().slice(0,4
 function habit(){const o=L('ph',{})[slotOf(new Date().getHours())]||{},r=Object.entries(o).filter(x=>x[1]>=2).sort((x,y)=>y[1]-x[1]).slice(0,3);if(!r.length)return '';let w=Math.random()*r.reduce((s,x)=>s+x[1],0);for(const x of r){w-=x[1];if(w<=0)return x[0]}return r[0][0]}
 function timeMood(){const h=new Date().getHours();return h<5||h>=22?'calm':h<12?'calm':h<17?'happy':'love'}
 let SUR=null,sbT=0;
-async function surShelf(){const u=L('um',null),fresh=!!(u&&u.k&&MOODS[u.k]&&Date.now()-u.ts<864e5),k=fresh?u.k:timeMood(),m=MOODS[k],qs=m[1],ha=fresh?'':habit(),qq=ha?ha+' গান':u&&fresh&&u.q?u.q:qs[Math.floor(Math.random()*qs.length)],
+async function surShelf(force){const u=L('um',null),fresh=!!(u&&u.k&&MOODS[u.k]&&Date.now()-u.ts<864e5),k=fresh?u.k:timeMood(),m=MOODS[k],qs=m[1],ha=fresh?'':habit(),qq=ha?ha+' গান':u&&fresh&&u.q?u.q:qs[Math.floor(Math.random()*qs.length)],
  title=fresh?'আপনার মুড: '+m[0]:ha?'এই সময়ে আপনি যা শোনেন: '+ha:'এখনকার জন্য: '+m[0];
- try{const r=(await yt(qq)).slice(0,8);if(!r.length)return;SUR={title,ico:m[0].split(' ')[0],r,fresh};surBubble(true)}catch{}}
-function surBubble(msg){if(!SUR)return;let w=$('#sbb');
- if(!w){w=document.createElement('div');w.id='sbb';w.innerHTML='<div id="sbm"><img alt=""><div><b></b><small></small></div></div><button id="sbh" aria-label="মুড সাজেশন"><span></span></button>';document.body.append(w);
-  const m=$('#sbm'),h=$('#sbh');let x0=0,y0=0;m.onclick=surOpen;m.onwheel=surOpen;m.ontouchstart=e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY};
-  m.ontouchmove=e=>{const dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;if(dy<-28)surOpen();else if(dx>50)surMsg(0)};
-  h.onclick=()=>m.classList.contains('on')?surOpen():surMsg(1)}
- $('#sbh span').textContent=SUR.ico;$('#sbm img').src=SUR.r[0].im||'icon.svg';$('#sbm b').textContent=SUR.title;$('#sbm small').textContent='🎵 '+bn(SUR.r.length)+'টি গান · চাপুন বা ওপরে টানুন';
- if(msg&&!B.classList.contains('pl'))surMsg(1)}
-function surMsg(on){const m=$('#sbm');if(!m)return;clearTimeout(sbT);if(on){sbT=setTimeout(()=>{m.classList.add('on');sbT=setTimeout(()=>m.classList.remove('on'),9000)},80)}else m.classList.remove('on')}
+ try{const r=(await yt(qq)).slice(0,8);if(!r.length)return;SUR={title,ico:m[0].split(' ')[0],r,fresh};surBubble(true,force)}catch{}}
+let sbPos=null;
+function surBubble(msg,force){if(!SUR)return;let m=$('#sbm');
+ if(!m){m=document.createElement('div');m.id='sbm';m.innerHTML='<img alt=""><div><b></b><small></small></div>';document.body.append(m);
+  const x=document.createElement('div');x.id='sbx';x.textContent='✕';document.body.append(x);let dr=null;
+  m.onpointerdown=e=>{clearTimeout(sbT);try{m.setPointerCapture(e.pointerId)}catch{}const r=m.getBoundingClientRect();dr={x0:e.clientX,y0:e.clientY,l:r.left,t:r.top,mv:0,near:0};m.style.transition='none'};
+  m.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr.x0,dy=e.clientY-dr.y0;if(!dr.mv&&Math.hypot(dx,dy)>8){dr.mv=1;x.classList.add('on')}
+   if(dr.mv){m.style.left=(dr.l+dx)+'px';m.style.top=(dr.t+dy)+'px';const a=m.getBoundingClientRect(),b=x.getBoundingClientRect();dr.near=Math.hypot(a.left+a.width/2-b.left-b.width/2,a.top+a.height/2-b.top-b.height/2)<100;x.classList.toggle('hot',dr.near)}};
+  m.onpointerup=m.onpointercancel=()=>{if(!dr)return;const d=dr;dr=null;x.classList.remove('on','hot');
+   if(!d.mv){surOpen();return}
+   if(d.near){surMsg(0);return}
+   const W=innerWidth,H=innerHeight,w=m.offsetWidth,l=parseFloat(m.style.left),tp=Math.min(Math.max(parseFloat(m.style.top),50),H-150);
+   m.style.transition='left .28s cubic-bezier(.2,.9,.3,1),top .28s,opacity .3s';m.style.left=(l+w/2<W/2?10:W-w-10)+'px';m.style.top=tp+'px';sbPos={r:l+w/2>=W/2,t:tp};surMsg(1,1)};
+  m.onwheel=surOpen}
+ m.querySelector('img').src=SUR.r[0].im||'icon.svg';m.querySelector('b').textContent=SUR.title;m.querySelector('small').textContent='🎵 '+bn(SUR.r.length)+'টি গান · চাপুন, ধরে সরান, নিচে ফেলুন';
+ if(msg&&(force||!B.classList.contains('pl')))surMsg(1)}
+function surMsg(on,keep){const m=$('#sbm');if(!m)return;clearTimeout(sbT);
+ if(on){if(!keep||!m.classList.contains('on')){const W=innerWidth,H=innerHeight,rt=sbPos?sbPos.r:1,w=m.offsetWidth||260;m.style.transition='none';m.style.top=(sbPos?sbPos.t:H-270)+'px';m.style.left=(rt?W+10:-w-10)+'px';void m.offsetWidth;m.style.transition='left .45s cubic-bezier(.2,.9,.3,1),top .28s,opacity .3s';m.classList.add('on');m.style.left=(rt?W-w-10:10)+'px'}
+  sbT=setTimeout(()=>surMsg(0),6500)}
+ else m.classList.remove('on')}
 function surClose(){const f=$('#sbf');if(f)f.classList.remove('on')}
 function surOpen(){if(!SUR)return;surMsg(0);let f=$('#sbf');if(!f){f=document.createElement('div');f.id='sbf';document.body.append(f)}f.innerHTML='';
  const hd=document.createElement('div');hd.className='sbhd';const tt=document.createElement('b');tt.textContent='✨ '+SUR.title;const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','বন্ধ');x.onclick=surClose;hd.append(tt,x);f.append(hd);
  const ac=document.createElement('div');ac.className='row';ac.style.cssText='gap:8px;flex-wrap:wrap;margin:6px 0 10px';const bt=(l,fn)=>{const b=document.createElement('button');b.className='btn g mini';b.textContent=l;b.onclick=fn;ac.append(b)};
- bt('▶ সব চালাও',()=>{q=SUR.r.slice();play(0);surClose()});bt('🔄 নতুন গান',()=>{surClose();surShelf()});bt('🎙️ মুড বলুন',()=>{surClose();micMood()});if(SUR.fresh)bt('✕ মুড মুছুন',()=>{S('um',null);surClose();surShelf()});f.append(ac);
+ bt('▶ সব চালাও',()=>{q=SUR.r.slice();play(0);surClose()});bt('🔄 নতুন গান',()=>{surClose();surShelf(1)});bt('🎙️ মুড বলুন',()=>{surClose();micMood()});if(SUR.fresh)bt('✕ মুড মুছুন',()=>{S('um',null);surClose();surShelf()});f.append(ac);
  SUR.r.forEach((tk,j)=>{const b=document.createElement('button');b.className='tr';b.innerHTML='<img alt=""><div><b></b><small></small></div><em></em>';b.querySelector('img').src=tk.im||'icon.svg';b.querySelector('b').textContent=tk.n;b.querySelector('small').textContent=tk.ar;b.querySelector('em').textContent=tk.src;b.onclick=()=>{q=SUR.r.slice();play(j);surClose()};f.append(b)});
  requestAnimationFrame(()=>f.classList.add('on'))}
 function micMood(){if(!SR){toast('এই ব্রাউজারে ভয়েস ইনপুট নেই, Chrome ব্যবহার করুন');return}
  const b=$('#mmic'),r=new SR();r.lang='bn-BD';r.interimResults=false;b.textContent='🔴 বলুন…';toast('আজ কেমন লাগছে বা কী শুনতে চান, বলুন');
- r.onresult=e=>{const x=e.results[0][0].transcript.trim(),k=moodOf(x);if(k){S('um',{k,ts:Date.now()});toast('বুঝেছি: '+MOODS[k][0]);surShelf()}else if(x){S('um',null);toast('“'+x.slice(0,30)+'” খুঁজছি');load(x)}};
+ r.onresult=e=>{const x=e.results[0][0].transcript.trim(),k=moodOf(x);if(k){S('um',{k,ts:Date.now()});toast('বুঝেছি: '+MOODS[k][0]);surShelf(1)}else if(x){S('um',null);toast('“'+x.slice(0,30)+'” খুঁজছি');load(x)}};
  r.onerror=()=>toast('শোনা গেল না। মাইকের অনুমতি দিয়ে আবার চেষ্টা করুন');r.onend=()=>b.textContent='🎙️ মুড বলুন';try{r.start()}catch{r.onend()}}
-{const b=document.createElement('button');b.id='mmic';b.textContent='🎙️ মুড বলুন';b.style.cssText='border-color:var(--ac);color:var(--ac)';b.onclick=micMood;$('#mood').prepend(b)}
-setTimeout(surShelf,1200);
+{const b=document.createElement('button');b.id='mmic';b.textContent='🎙️ মুড বলুন';b.style.cssText='border-color:var(--ac);color:var(--ac)';b.onclick=()=>{if(SUR)surMsg(1);micMood()};$('#mood').prepend(b)}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
+setTimeout(()=>surShelf(),1200);
 /* Android অ্যাপে: ফোনের সব অডিও অটো স্ক্যান (MediaStore) */
 async function nativeLib(quiet){if(!MS)return false;try{const r=await MS.scan({quiet:!!quiet});if(!r.granted){if(!quiet)toast('অডিও পড়ার অনুমতি দিতে হবে (ফোন সেটিংস → অ্যাপ → সুর → অনুমতি)');return false}
  view=null;list=r.tracks.map(x=>({id:'n'+x.id,n:x.title||String(x.path).split('/').pop(),ar:!x.artist||/^<unknown>$/i.test(x.artist)?'নিজের ফোন':x.artist,im:'',u:Capacitor.convertFileSrc('file://'+encodeURI(x.path).replace(/#/g,'%23').replace(/\?/g,'%3F')),src:'ফোন',nat:1}));
@@ -1116,8 +1127,8 @@ $('#bki').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   ks.forEach(k=>{try{localStorage.setItem(k,j.d[k])}catch{}});toast('রিস্টোর হয়েছে, রিলোড হচ্ছে…');setTimeout(()=>location.reload(),900)}
  catch{toast('এটা সঠিক ব্যাকআপ ফাইল নয়')}};
 /* আপডেট পপআপ */
-const APP_VER='2026-11-30-m';
-const CHG=["📱 “নিজের ফোন” চাপলে দুই অপশন: সেভ করা গান শুনুন / নতুন গান যোগ করুন","💬 মুড সাজেশন এখন মেসেঞ্জারের মতো সাইড বাবল: চাপুন বা ওপরে টানলে ফুল স্ক্রিন","📱 Android অ্যাপ সংস্করণে ফোনের সব গান অনুমতি দিয়ে নিজে থেকে দেখাবে","📱 নিজের ফোনের গান: একবারে যোগ, ফোল্ডার থেকে যোগ, স্থায়ী সেভের অনুরোধ; হোমের মুড বাটন এক লাইনে","🎙️ সুরানি: মুড বললে গান সাজানো, গানের গল্প/শিল্পীর তথ্য, ☀️ ডেইলি ব্রিফ। 🎛 EQ প্রিসেট ও ⏺ রেডিও রেকর্ডিং","🎬 সিনেমায় 📌 ওয়াচলিস্ট, ⭐ রেটিং/নোট, 💬 সাবটাইটেল (.srt/.vtt) আর 🧒 পিন-লক চাইল্ড মোড","📺 টিভিতে 🇮🇳 হিন্দি চ্যানেল, ❤️ ফেভারিট, 🕘 সম্প্রতি দেখা, PiP আর 🔍 চলছে কিনা পরীক্ষা","🌙 স্লিপ টাইমারে ধীরে ভলিউম কমে বন্ধ (৪৫ মি. যোগ), 🎚 ক্রসফেড, ফুল প্লেয়ারে 🎶 ভিজুয়ালাইজার","✨ অটো সারপ্রাইজ: দিনের সময় অনুযায়ী আপনি কোন শিল্পীর গান বেশি শোনেন তা শিখে হোমে নিজে থেকে সাজিয়ে দেয়","🎙️ হোমে “মুড বলুন”: মাইকে মুড বা ইচ্ছা বললে সেই অনুযায়ী গান সাজানো থাকবে, অ্যাপ খুললেই সারপ্রাইজ শেলফ","🏅 প্রগ্রেসে ব্যাজ (স্ট্রিক, শোনার সময়, গানের সংখ্যা) ও হোমে সময়ভিত্তিক মুড বাটন","💾 সেটিংসে ব্যাকআপ ও রিস্টোর: ফেভারিট, প্লেলিস্ট, হিস্ট্রি ও থিম এক ফাইলে","📂 ফেভারিট/প্লেলিস্টে “সব চালাও”, শাফল, প্লেলিস্টের নাম বদল ও গান উপর-নিচ করা","🎙️ সুরানি এখন অ্যাপ চালাতে পারে: “মাইটিভি চালু করো”, “রেডিও খোলো”, “ডার্ক মোড দাও”, “পরের গান”, “ভলিউম বাড়াও”, “৩০ মিনিট পর বন্ধ করো” ইত্যাদি","⚡ সুরানি আরও দ্রুত: গান চালাও বললে সরাসরি খোঁজে, দেরি হলে ১২ সেকেন্ডে বিকল্প পথ","🗣️ সুরানি এখন বারবার একই কথা বলে না; বলার সময় গান আপনাআপনি থেমে থাকে, কথা শেষে গান শুরু","⏹ কথা থামানোর আলাদা বাটন; থামালে আগের গান আবার চলবে","⏳ সুরানি কাজ করার সময়ও নতুন মেসেজ দেওয়া যায় — লাইনে থাকে, ⏳ চাপলে বাদ","📊 প্রোগ্রেস শেয়ার কার্ড নতুন প্রিমিয়াম ডিজাইনে","🎬 ভিডিও ✕ করে অডিও চালালে শুধু অডিও বাজবে; ফুল ভিউতে \"ভিডিওসহ দেখুন\" বাটন","👩 সুরানির নতুন আইকন, আর স্ট্যাটাসে সংক্ষিপ্ত 🟢 G / 🔴 L","✕ মিনি প্লেয়ারে ক্রস বাটন: চাপলে গান থামবে ও প্লেয়ার সরে যাবে","▶️ গানের নাম বললে সুরানি সরাসরি বাজাবে, \"yt\" লিখলেও বুঝবে","❌ ইউটিউব ভিডিওতে ক্রস দিলে এখন শব্দও বন্ধ হবে","💬 সুরানির চ্যাট এখন পুরো স্ক্রিন জুড়ে, নিচে ফাঁকা জায়গা নেই","🤖 সুরানির পাশে দেখা যাবে Gemini চলছে নাকি ছোট মডেল (🟢/🟡)","🛠️ এআই ওয়ার্কারে সমস্যা ধরার সুবিধা যোগ"];
+const APP_VER='2026-11-30-n';
+const CHG=["💬 মুড বাবল মেসেঞ্জারের মতো: ধরে সরানো, ৬ সেকেন্ডে চলে যাওয়া, নিচে ফেলে সরানো; “মুড বলুন” চাপলে আবার আসে","📱 “নিজের ফোন” চাপলে দুই অপশন: সেভ করা গান শুনুন / নতুন গান যোগ করুন","💬 মুড সাজেশন এখন মেসেঞ্জারের মতো সাইড বাবল: চাপুন বা ওপরে টানলে ফুল স্ক্রিন","📱 Android অ্যাপ সংস্করণে ফোনের সব গান অনুমতি দিয়ে নিজে থেকে দেখাবে","📱 নিজের ফোনের গান: একবারে যোগ, ফোল্ডার থেকে যোগ, স্থায়ী সেভের অনুরোধ; হোমের মুড বাটন এক লাইনে","🎙️ সুরানি: মুড বললে গান সাজানো, গানের গল্প/শিল্পীর তথ্য, ☀️ ডেইলি ব্রিফ। 🎛 EQ প্রিসেট ও ⏺ রেডিও রেকর্ডিং","🎬 সিনেমায় 📌 ওয়াচলিস্ট, ⭐ রেটিং/নোট, 💬 সাবটাইটেল (.srt/.vtt) আর 🧒 পিন-লক চাইল্ড মোড","📺 টিভিতে 🇮🇳 হিন্দি চ্যানেল, ❤️ ফেভারিট, 🕘 সম্প্রতি দেখা, PiP আর 🔍 চলছে কিনা পরীক্ষা","🌙 স্লিপ টাইমারে ধীরে ভলিউম কমে বন্ধ (৪৫ মি. যোগ), 🎚 ক্রসফেড, ফুল প্লেয়ারে 🎶 ভিজুয়ালাইজার","✨ অটো সারপ্রাইজ: দিনের সময় অনুযায়ী আপনি কোন শিল্পীর গান বেশি শোনেন তা শিখে হোমে নিজে থেকে সাজিয়ে দেয়","🎙️ হোমে “মুড বলুন”: মাইকে মুড বা ইচ্ছা বললে সেই অনুযায়ী গান সাজানো থাকবে, অ্যাপ খুললেই সারপ্রাইজ শেলফ","🏅 প্রগ্রেসে ব্যাজ (স্ট্রিক, শোনার সময়, গানের সংখ্যা) ও হোমে সময়ভিত্তিক মুড বাটন","💾 সেটিংসে ব্যাকআপ ও রিস্টোর: ফেভারিট, প্লেলিস্ট, হিস্ট্রি ও থিম এক ফাইলে","📂 ফেভারিট/প্লেলিস্টে “সব চালাও”, শাফল, প্লেলিস্টের নাম বদল ও গান উপর-নিচ করা","🎙️ সুরানি এখন অ্যাপ চালাতে পারে: “মাইটিভি চালু করো”, “রেডিও খোলো”, “ডার্ক মোড দাও”, “পরের গান”, “ভলিউম বাড়াও”, “৩০ মিনিট পর বন্ধ করো” ইত্যাদি","⚡ সুরানি আরও দ্রুত: গান চালাও বললে সরাসরি খোঁজে, দেরি হলে ১২ সেকেন্ডে বিকল্প পথ","🗣️ সুরানি এখন বারবার একই কথা বলে না; বলার সময় গান আপনাআপনি থেমে থাকে, কথা শেষে গান শুরু","⏹ কথা থামানোর আলাদা বাটন; থামালে আগের গান আবার চলবে","⏳ সুরানি কাজ করার সময়ও নতুন মেসেজ দেওয়া যায় — লাইনে থাকে, ⏳ চাপলে বাদ","📊 প্রোগ্রেস শেয়ার কার্ড নতুন প্রিমিয়াম ডিজাইনে","🎬 ভিডিও ✕ করে অডিও চালালে শুধু অডিও বাজবে; ফুল ভিউতে \"ভিডিওসহ দেখুন\" বাটন","👩 সুরানির নতুন আইকন, আর স্ট্যাটাসে সংক্ষিপ্ত 🟢 G / 🔴 L","✕ মিনি প্লেয়ারে ক্রস বাটন: চাপলে গান থামবে ও প্লেয়ার সরে যাবে","▶️ গানের নাম বললে সুরানি সরাসরি বাজাবে, \"yt\" লিখলেও বুঝবে","❌ ইউটিউব ভিডিওতে ক্রস দিলে এখন শব্দও বন্ধ হবে","💬 সুরানির চ্যাট এখন পুরো স্ক্রিন জুড়ে, নিচে ফাঁকা জায়গা নেই","🤖 সুরানির পাশে দেখা যাবে Gemini চলছে নাকি ছোট মডেল (🟢/🟡)","🛠️ এআই ওয়ার্কারে সমস্যা ধরার সুবিধা যোগ"];
 function pop(title,lines,btn,fn,cancel){const o=document.createElement('div');o.className='upd';const c=document.createElement('div');const h=document.createElement('h3');h.textContent=title;c.append(h);lines.forEach(l=>{const p=document.createElement('p');p.textContent=l;c.append(p)});
  const r=document.createElement('div');r.className='row';r.style.cssText='margin-top:14px;gap:8px';const b=document.createElement('button');b.className='btn';b.textContent=btn;b.onclick=()=>{o.remove();fn&&fn()};r.append(b);
  if(cancel){const x=document.createElement('button');x.className='btn g';x.textContent='পরে';x.onclick=()=>o.remove();r.append(x)}c.append(r);o.append(c);document.body.append(o)}
