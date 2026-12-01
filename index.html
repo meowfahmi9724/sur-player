@@ -147,9 +147,9 @@ header{display:flex;align-items:center;justify-content:space-between}.hr{display
 .du{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}.du small{display:block;color:var(--mu)}.du b{font-size:17px}
 .tr[data-s=রেডিও] em{color:#ff9f5a;border-color:#ff9f5a66}.tr[data-s=পডকাস্ট] em{color:#5ad1c8;border-color:#5ad1c866}
 #modes{flex-wrap:nowrap;overflow-x:auto;margin:12px -14px 0;padding:0 14px;scrollbar-width:none}#modes button{flex:none;background:var(--pn)}
-#sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:none;align-items:flex-end}#sheet.on{display:flex}
-.shp{width:100%;max-height:80vh;overflow:auto;background:var(--bg);border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px}
-.shp h3{font-size:15px;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+
+
 .mo{padding:4px 10px;font-size:22px;color:var(--mu);line-height:1}
 .qr{display:flex;align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid var(--ln)}.qr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;text-align:left;cursor:pointer}.qr.cur b{color:var(--ac);font-weight:700}.qr button{padding:4px 9px;color:var(--mu)}
 
@@ -265,6 +265,30 @@ body[data-kid] nav button[data-t=ai],body[data-kid] nav button[data-t=prog],body
 #sbf.on{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .sbhd{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px;margin-bottom:4px}.sbhd button{font-size:22px;padding:6px 12px}
 body:has(#full.open) #sbm,body[data-kid] #sbm,body[data-kid] #sbx{display:none!important}
+#phs{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.phb{position:absolute;inset:0;background:rgba(8,12,28,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .35s}
+.phc{position:relative;width:min(100%,560px);padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 18px);border-radius:30px 30px 0 0;background:var(--bg);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 16%,var(--bg)),var(--bg) 55%);border:1px solid var(--ln);box-shadow:0 -18px 50px rgba(0,0,0,.28);color:var(--tx);transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.9,.2,1.04)}
+#phs.on .phb{opacity:1}#phs.on .phc{transform:none}
+
+.pht{display:flex;align-items:center;gap:12px;margin:2px 2px 6px}.pht>span{font-size:30px}.pht b{display:block;font-size:19px}.pht small{color:var(--mu);font-size:12.5px}
+.pha{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:22px;margin-top:12px;border:1px solid var(--ln);transition:transform .15s}.pha:active{transform:scale(.97)}
+.pha b{display:block;font-size:16.5px}.pha small{font-size:12.5px;opacity:.82}
+.pai{flex:none;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.24)}
+.pa1{background:var(--ac);background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#8b5cf6));color:var(--on);border-color:transparent;box-shadow:0 12px 26px color-mix(in srgb,var(--ac) 38%,transparent)}
+.pa2{background:var(--pn);color:var(--tx);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.pa2 .pai{background:color-mix(in srgb,var(--ac) 20%,transparent)}
+
+#sheet{position:fixed;inset:0;z-index:30;background:rgba(8,12,28,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .35s}
+#sheet.on{display:flex}#sheet.in{opacity:1}
+.shp{width:min(100%,560px);max-height:82vh;display:flex;flex-direction:column;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 16px);border-radius:30px 30px 0 0;background:var(--bg);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 16%,var(--bg)),var(--bg) 55%);border:1px solid var(--ln);box-shadow:0 -18px 50px rgba(0,0,0,.28);color:var(--tx);transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.9,.2,1.04)}
+#sheet.in .shp{transform:none}
+.shp h3{font-size:19px;margin:0 2px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shl{overflow:auto;display:grid;gap:8px;padding:2px 0;overscroll-behavior:contain}
+.shi{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:15px 18px;border-radius:18px;font-size:16px;background:var(--pn);border:1px solid var(--ln);color:var(--tx);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .15s}
+.shi::after{content:'›';font-size:24px;line-height:1;opacity:.45}.shi:active{transform:scale(.98)}
+
+.phg{display:block;position:relative;width:44px;height:5px;border-radius:3px;background:var(--mu);opacity:.45;margin:6px auto 14px}.phg::after{content:'';position:absolute;inset:-16px -44px}
+.phx,.shx{width:100%;padding:15px 18px;border-radius:18px;font-size:16px;background:var(--pn);border:1px solid var(--ln);color:var(--mu);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.phx{margin-top:12px}
+.shx{justify-content:center;text-align:center}.shx::after{content:none}.shl{padding-bottom:8px}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="suraAv" viewBox="0 0 64 64"><clipPath id="svc"><circle cx="32" cy="32" r="32"/></clipPath><g clip-path="url(#svc)"><rect width="64" height="64" fill="#f3d9a0"/><circle cx="46" cy="15" r="7" fill="#1b1412"/><g fill="#fff"><circle cx="43" cy="9" r="1.8"/><circle cx="47" cy="8.5" r="1.8"/><circle cx="50.5" cy="11" r="1.8"/><circle cx="51" cy="15.5" r="1.8"/></g><g fill="#e7b416"><circle cx="43" cy="9" r=".6"/><circle cx="47" cy="8.5" r=".6"/><circle cx="50.5" cy="11" r=".6"/><circle cx="51" cy="15.5" r=".6"/></g><path d="M4 64C6 49 19 44 32 44C45 44 58 49 60 64Z" fill="#f8f2e4"/><path d="M13 50Q35 50 56 64L47 64Q33 56 15 54Z" fill="#c8102e"/><path d="M21 45Q18 56 22 64L28 64Q24 55 27 44Z" fill="#c8102e"/><path d="M23.5 46Q32 54 40.5 46L38 44L26 44Z" fill="#7a1f2b"/><path d="M27.5 34h9v9q-4.5 4.5-9 0z" fill="#c98a5e"/><path d="M26.5 40.5Q32 47 37.5 40.5" fill="none" stroke="#e0a82e" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="32" cy="25.5" rx="11" ry="13" fill="#d49a6a"/><circle cx="21" cy="29" r="1.6" fill="#e0a82e"/><circle cx="43" cy="29" r="1.6" fill="#e0a82e"/><path d="M20.5 29C16 6 48 6 43.5 29C42.5 23 38 19.5 32 19.5C26 19.5 21.5 23 20.5 29Z" fill="#1b1412"/><path d="M32 12.5L32 19.6" stroke="#d49a6a" stroke-width="1.1" stroke-linecap="round"/><circle cx="32" cy="22.4" r="1.3" fill="#c8102e"/></g></symbol></defs></svg>
 <header><h1>সুর<span>.</span></h1><span class="hr"><button id="kidx" class="ibs">🔒 চাইল্ড মোড</button><button id="inst" class="ibs" hidden>📲 অ্যাপ ইনস্টল</button><button class="ib" data-t="set" aria-label="সেটিং"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 3a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 3h4l.4-3a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.500a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button></span></header>
 
@@ -276,7 +300,7 @@ body:has(#full.open) #sbm,body[data-kid] #sbm,body[data-kid] #sbx{display:none!i
  <div class="sbar"><svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 1 0 3.700 10.700l4.800 4.800 1.400-1.400-4.800-4.800A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><input id="q" type="search" placeholder="গান বা শিল্পীর নাম"><button class="btn" id="go">খুঁজুন</button></div>
  <div id="sg"></div>
  <div class="quick"><button class="tile" id="pop"><i>🔥</i><div><b>জনপ্রিয়</b><small>এখন যা চলছে</small></div></button><button class="tile b" id="myph"><i>📱</i><div><b>নিজের ফোন</b><small>ডাউনলোড করা গান</small></div></button><input id="lf" type="file" accept="audio/*" multiple hidden><input id="lfd" type="file" webkitdirectory multiple hidden></div>
- <div class="flt"><button id="fm">🎵 সব গান ▾</button><button id="fg">🎼 জনরা ▾</button><button id="fl">❤️ লাইব্রেরি ▾</button></div>
+ <div class="flt"><button id="fm">সব গান ▾</button><button id="fg">জনরা ▾</button><button id="fl">লাইব্রেরি ▾</button></div>
  <div class="chips" id="mylib"><button id="bfv">❤️ ফেভারিট</button><button id="bpl">🎼 প্লেলিস্ট</button></div>
  <div class="chips" id="modes"><button data-m="all" class="on">🎵 সব গান</button><button data-m="radio">📻 রেডিও</button><button data-m="pod">🎙️ পডকাস্ট</button><button data-m="live">🎤 লাইভ কনসার্ট</button><button data-m="rec">📀 পুরনো রেকর্ড</button><button data-m="book">📚 অডিওবুক</button></div>
  <div class="chips" id="gen"><button>বাংলা গান</button><button>বাংলা ব্যান্ড</button><button>হিন্দি গান</button><button>English pop</button><button>লো-ফাই</button><button>ইসলামিক গজল</button><button>রবীন্দ্রসংগীত</button></div>
@@ -286,7 +310,7 @@ body:has(#full.open) #sbm,body[data-kid] #sbm,body[data-kid] #sbx{display:none!i
 <section id="tv"><div class="row" style="justify-content:space-between;align-items:center"><div class="hero" style="margin:0">টিভি ও খবর</div><button class="btn g mini dsq"></button></div>
  <div id="tvw" hidden><video id="tvv" controls playsinline></video><div class="row" style="justify-content:space-between;margin:6px 4px"><b id="tvn"></b><span class="row" style="gap:6px"><button class="btn g mini" id="tvf">🤍</button><button class="btn g mini" id="tvp" hidden>PiP</button><button class="btn g mini" id="tvx">✕ বন্ধ</button></span></div></div>
  <div class="sbar"><input id="tfq" type="search" placeholder="চ্যানেল খুঁজুন"></div>
- <div class="chips" id="tcat"><button data-c="news" class="on">📰 খবর</button><button data-c="ent">🎭 বিনোদন</button><button data-c="mus">🎵 গান</button><button data-c="mov">🎬 সিনেমা</button><button data-c="hin">🇮🇳 হিন্দি</button><button data-c="fav">❤️ ফেভারিট</button><button data-c="rec">🕘 সম্প্রতি</button><button data-c="all">সব</button></div>
+ <div class="chips" id="tcat"><button data-c="news" class="on">📰 খবর</button><button data-c="ent">🎭 বিনোদন</button><button data-c="mus">🎵 গান</button><button data-c="mov">🎬 সিনেমা</button><button data-c="hin">🇮🇳 হিন্দি</button><button data-c="ind">🇮🇳 ভারত</button><button data-c="spt">⚽ স্পোর্টস</button><button data-c="fav">❤️ ফেভারিট</button><button data-c="rec">🕘 সম্প্রতি</button><button data-c="all">সব</button></div>
  <small style="display:block;margin:6px 4px">ফ্রি পাবলিক লাইভ স্ট্রিম। কিছু চ্যানেল মাঝে মাঝে বন্ধ থাকতে পারে।</small>
  <button class="btn g mini" id="tvck" style="margin:2px 4px 8px">🔍 চলছে কিনা পরীক্ষা</button>
  <div id="tvg" class="tvg"></div>
@@ -299,7 +323,7 @@ body:has(#full.open) #sbm,body[data-kid] #sbm,body[data-kid] #sbx{display:none!i
 <section id="rad"><div class="hero">রেডিও ও খবর</div>
  
  <div class="sbar"><input id="rq" type="search" placeholder="রেডিও স্টেশনের নাম"><button class="btn" id="rgo">খুঁজুন</button></div>
- <div class="chips" id="rch"><button data-k="news" class="on">📰 সংবাদ</button><button data-k="nw">🗞️ আজকের খবর</button><button data-k="bn">বাংলা</button><button data-k="bd">বাংলাদেশ</button><button data-k="kol">কলকাতা</button><button data-k="isl">ইসলামিক</button><button data-k="en">English News</button></div>
+ <div class="chips" id="rch"><button data-k="news" class="on">📰 সংবাদ</button><button data-k="nw">🗞️ আজকের খবর</button><button data-k="bn">বাংলা</button><button data-k="bd">বাংলাদেশ</button><button data-k="kol">কলকাতা</button><button data-k="isl">ইসলামিক</button><button data-k="en">English News</button><button data-k="hi">🇮🇳 হিন্দি/বলিউড</button><button data-k="ind">🇮🇳 ভারত খবর</button><button data-k="spt">🏏 স্পোর্টস</button><button data-k="old">📻 পুরনো গান</button><button data-k="qur">🕌 কুরআন</button><button data-k="lofi">😌 লো-ফাই</button></div>
  <div class="card" id="nwc" hidden style="margin-top:8px"><h3>📰 আজকের খবর</h3><div class="chips" id="nsrc"><button data-u="https://feeds.bbci.co.uk/bengali/rss.xml" class="on">BBC বাংলা</button><button data-u="https://www.prothomalo.com/feed/">প্রথম আলো</button></div><div id="nl"></div></div>
  <div id="rmsg"></div><div id="rres"></div>
 </section>
@@ -329,13 +353,15 @@ body:has(#full.open) #sbm,body[data-kid] #sbm,body[data-kid] #sbx{display:none!i
  <div class="card"><h3>সাজেস্টেড থিম</h3><div class="sw" id="tsw"></div></div>
  <div class="card"><h3>নিজের ছবি থিম</h3><div class="row" style="margin-top:6px"><label class="btn g">গ্যালারি থেকে<input id="tf" type="file" accept="image/*" hidden></label><button class="btn g" id="tx">মুছুন</button></div>
   <div class="lbl"><span>ছবির উপর পর্দা</span></div><input id="dim" type="range" min="0" max="85" value="55"></div>
+ <div class="card"><h3>🌦 আবহাওয়া অনুযায়ী সাজেশন</h3><small>চালু করলে বৃষ্টি, গরম বা শীতের দিনে সেই মানানসই গান হোমে সাজানো থাকে। লোকেশনের অনুমতি লাগে, শুধু আনুমানিক এলাকা ব্যবহার হয়, কোথাও সেভ বা পাঠানো হয় না।</small><label class="row" style="margin-top:10px;gap:10px;align-items:center"><input type="checkbox" id="wxon"> চালু করুন</label></div>
  <div class="card"><h3>🧒 চাইল্ড মোড</h3><small>চালু করলে শুধু গান (শিশুদের ছড়া) ও কার্টুন/অ্যানিমেশন সিনেমা দেখা যায়। টিভি, রেডিও, সুরানি, প্রগ্রেস ও সেটিং আড়ালে থাকে, বন্ধ করতে ৪ সংখ্যার পিন লাগে। এটা কনটেন্ট ফিল্টার নয়, অ্যাপের অংশ সীমিত করে মাত্র; ছোটদের একা ছাড়ার আগে দেখে নেবেন।</small><div class="row" style="margin-top:10px"><button class="btn g" id="kidb">চালু করুন</button></div></div>
+ <div class="card"><details><summary>🛠 গানের সেভ পরীক্ষা</summary><div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn g mini" onclick="libDiag()">🔎 সেভ দেখুন</button><button class="btn g mini" onclick="persistTest()">🧪 রিফ্রেশ টেস্ট</button></div></details></div>
  <div class="card"><h3>💾 ব্যাকআপ ও রিস্টোর</h3><small>ফেভারিট, প্লেলিস্ট, শোনার হিস্ট্রি, থিম ও সেটিংস এক ফাইলে সেভ হবে। (ফোন থেকে যোগ করা গানের ফাইল এতে থাকে না।)</small><div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn g" id="bkx">⬇ ব্যাকআপ নিন</button><label class="btn g">⬆ রিস্টোর করুন<input id="bki" type="file" accept=".json,application/json" hidden></label></div></div>
 </section>
 <section id="mov"><div class="row" style="justify-content:space-between;align-items:center"><div class="hero" style="margin:0">🎬 সিনেমা ও নাটক</div><button class="btn g mini dsq"></button></div>
  <div id="mvw" hidden><video id="mvv" controls playsinline></video><div class="row" style="justify-content:space-between;margin:6px 4px"><b id="mvn"></b><span class="row" style="gap:6px"><button class="btn g mini" id="mvp">📌 পরে দেখব</button><label class="btn g mini">💬 সাবটাইটেল<input id="msub" type="file" accept=".srt,.vtt" hidden></label><button class="btn g mini" id="mvx">✕ বন্ধ</button></span></div><div class="row" id="mvd" style="flex-wrap:wrap;gap:6px;margin-bottom:8px"></div></div>
  <div class="sbar"><input id="mq" type="search" placeholder="মুভির নাম (Internet Archive)"><button class="btn" id="mgo">খুঁজুন</button></div>
- <div class="chips" id="mch"><button data-k="bengali" class="on">🎬 বাংলা সিনেমা</button><button data-k="natok">🆕 নতুন নাটক</button><button data-k="classic">📼 ক্লাসিক</button><button data-k="comedy">😂 কমেডি</button><button data-k="horror">👻 হরর</button><button data-k="scifi">🚀 সায়েন্স ফিকশন</button><button data-k="english">🌍 ইংরেজি মুভি</button><button data-k="anim">🧸 অ্যানিমেশন</button><button data-k="bongo">বঙ্গ (ফ্রি)</button><button data-k="hoichoi">হইচই (ফ্রি)</button><button data-k="wl">📌 ওয়াচলিস্ট</button><button data-k="arc">🏛️ Archive (ডাউনলোড)</button></div>
+ <div class="chips" id="mch"><button data-k="bengali" class="on">🎬 বাংলা সিনেমা</button><button data-k="natok">🆕 নতুন নাটক</button><button data-k="classic">📼 ক্লাসিক</button><button data-k="comedy">😂 কমেডি</button><button data-k="horror">👻 হরর</button><button data-k="scifi">🚀 সায়েন্স ফিকশন</button><button data-k="english">🌍 ইংরেজি মুভি</button><button data-k="anim">🧸 অ্যানিমেশন</button><button data-k="bongo">বঙ্গ (ফ্রি)</button><button data-k="hoichoi">হইচই (ফ্রি)</button><button data-k="serialb">📺 বাংলা সিরিয়াল</button><button data-k="serialh">📺 হিন্দি সিরিয়াল</button><button data-k="fb">⚽ UCL/লা লিগা হাইলাইটস</button><button data-k="wl">📌 ওয়াচলিস্ট</button><button data-k="arc">🏛️ Archive (ডাউনলোড)</button></div>
  <div id="mh"></div><div id="mmsg"></div><div id="mres"></div><div id="mg" class="tvg"></div>
  <small style="display:block;margin:8px 4px">YouTube থেকে চলা ভিডিও ব্যাকগ্রাউন্ডে চলবে না। কেউ এমবেড বন্ধ রাখলে ভিডিও এখানে চলবে না। 🏛️ Archive-এর মুভি ডাউনলোড করা যায়।</small>
  
@@ -355,7 +381,7 @@ body:has(#full.open) #sbm,body[data-kid] #sbm,body[data-kid] #sbx{display:none!i
  <canvas id="viz" height="56" style="width:100%;height:56px;margin-top:8px"></canvas>
  <input id="sk" type="range" min="0" max="1" step="1" value="0" style="margin-top:18px"><div class="tm"><span id="c">0:00</span><span id="d">0:00</span></div>
  <div class="fc2"><button class="lp cb"></button><button class="pv sk cb"></button><button class="pp"></button><button class="nx sk cb"></button><button class="cb" id="fh" aria-label="ফেভারিট" style="font-size:22px;width:40px">🤍</button></div>
- <div class="card"><h3>📝 লিরিক্স</h3><div id="lyr" style="text-align:center;line-height:1.7;max-height:260px;overflow-y:auto"></div></div>
+ <div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center">📝 লিরিক্স <button class="btn g mini" id="lyx">বড় করুন</button></h3><div id="lyr" style="text-align:center;line-height:1.7;max-height:260px;overflow-y:auto"></div></div>
  <div class="card"><h3>কিউ <small id="qc"></small></h3><div id="ql"></div></div>
  <div class="card"><h3>সাউন্ড</h3>
   <div class="lbl"><span>ভলিউম</span></div><input id="vol" type="range" min="0" max="1" step=".01" value="1">
@@ -385,8 +411,12 @@ let cid='43ad711a',list=[],q=[],i=-1,cur=null,st=L('st',{d:{},m:{}}),per=1,card=
 let FV=L('fv',[]),PLS=L('pls',{}),view=null;
 const cl=t=>{const o=JSON.parse(JSON.stringify(t));delete o.p;return o},isFv=t=>FV.some(x=>x.id===t.id);
 function hrt(){const h=$('#fh');if(h)h.textContent=cur&&isFv(cur)?'❤️':'🤍'}
-function sh(title,items){const e=$('#sheet');e.innerHTML='';const p=document.createElement('div');p.className='shp';const h=document.createElement('h3');h.textContent=title;p.append(h);
- items.forEach(([l,f])=>{const b=document.createElement('button');b.className='btn g';b.textContent=l;b.onclick=()=>{e.classList.remove('on');f&&f()};p.append(b)});e.append(p);e.classList.add('on');e.onclick=ev=>{if(ev.target===e)e.classList.remove('on')}}
+const ne=s=>String(s).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim();
+function sh(title,items,plain){const e=$('#sheet');e.innerHTML='';e.classList.remove('in');const p=document.createElement('div');p.className='shp';
+ const g=document.createElement('i');g.className='phg';const h=document.createElement('h3');h.textContent=plain?ne(title):title;p.append(g,h);const ls=document.createElement('div');ls.className='shl';let cx=null;const close=()=>e.classList.remove('on','in');
+ items.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=plain?ne(l):l;b.onclick=()=>{close();f&&f()};b.className=l==='বন্ধ'?'shi shx':'shi';ls.append(b)});
+ p.append(ls);e.append(p);e.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('in')));e.onclick=ev=>{if(ev.target===e)close()};
+ let y0=0,dy=0;g.ontouchstart=ev=>{y0=ev.touches[0].clientY;p.style.transition='none'};g.ontouchmove=ev=>{dy=Math.max(0,ev.touches[0].clientY-y0);p.style.transform='translateY('+dy+'px)'};g.ontouchend=()=>{p.style.transition='';p.style.transform='';if(dy>90)close();dy=0}}
 const noLoc=t=>t.fn?(toast('ফোনের গান এখানে সেভ হবে না'),1):0;
 function togFv(t){if(noLoc(t))return;if(isFv(t)){FV=FV.filter(x=>x.id!==t.id);toast('ফেভারিট থেকে সরানো হলো')}else{FV.unshift(cl(t));toast('ফেভারিটে যোগ হলো ❤️')}S('fv',FV);hrt();if(view&&view.t==='fv')showView()}
 const newName=()=>(prompt('প্লেলিস্টের নাম')||'').trim().slice(0,40);
@@ -397,7 +427,7 @@ function menu(t){const it=[[isFv(t)?'💔 ফেভারিট থেকে স
  if(/রেডিও/.test(t.src||'')&&t.u)it.push([REC?'⏹ রেকর্ড থামান':'⏺ রেকর্ড করুন',()=>recToggle(t)]);if(t.vid&&dt==='#mres')it.push(['📌 ওয়াচলিস্টে যোগ',()=>wlAdd({k:'yt',key:t.id,n:t.n,im:t.im,t:cl(t)})]);if(view)it.push(['⬆ উপরে নিন',()=>mvT(t,-1)],['⬇ নিচে নিন',()=>mvT(t,1)]);if(t.u&&!t.fn&&!t.vid&&!t.nat)it.push(['💾 অফলাইনে সেভ (ফোনের লাইব্রেরিতে)',()=>offSave(t)]);it.push(['বন্ধ']);sh(t.n,it)}
 function vbar(){const l=view.t==='fv'?FV:(PLS[view.n]||[]);if(!l.length)return;const d=document.createElement('div');d.className='row';d.style.cssText='margin:4px 0 8px;flex-wrap:wrap';
  const add=(x,f)=>{const b=document.createElement('button');b.className='btn g mini';b.textContent=x;b.onclick=f;d.append(b)};
- add('▶ সব চালাও',()=>{q=l.slice();play(0)});add('🔀 শাফল',()=>{q=l.slice().sort(()=>Math.random()-.5);play(0)});if(view.t==='pl')add('✏️ নাম বদলান',renPl);$(dt).prepend(d)}
+ add('▶ সব চালাও',()=>{q=l.slice();play(0)});add('🔀 শাফল',()=>{q=l.slice().sort(()=>Math.random()-.5);play(0)});if(view.t==='pl')add('✏️ নাম বদলান',renPl);add('🔗 শেয়ার',()=>plShare(l));$(dt).prepend(d)}
 function renPl(){const o=view.n,n=newName();if(!n||n==='__proto__'||Object.hasOwn(PLS,n))return toast('নাম খালি বা আগেই আছে');PLS=Object.fromEntries(Object.entries(PLS).map(([k,v])=>k===o?[n,v]:[k,v]));S('pls',PLS);view.n=n;showView();toast('নাম বদলানো হলো ✓')}
 function mvT(t,d){const l=view.t==='fv'?FV:PLS[view.n],k=l.findIndex(x=>x.id===t.id),j=k+d;if(k<0||j<0||j>=l.length)return;[l[k],l[j]]=[l[j],l[k]];S(view.t==='fv'?'fv':'pls',view.t==='fv'?FV:PLS);showView()}
 function showView(){const l=view.t==='fv'?FV:(PLS[view.n]||[]);list=l.slice();msg(l.length?'গানের পাশে ⋯ চেপে সরাতে পারবেন':'এখানে এখনো কিছু নেই। যেকোনো গানের পাশে ⋯ চেপে যোগ করুন।');draw()}
@@ -447,7 +477,7 @@ async function load(s){dt='#res';view=null;msg('লোড হচ্ছে…');
  for(let k=0;k<Math.max(...r.map(x=>x.length));k++)r.forEach(x=>x[k]&&list.push(x[k]));
  msg(list.length?'':'কিছু পাওয়া যায়নি। অন্য নাম লিখে খুঁজুন বা ইন্টারনেট সংযোগ দেখুন।');draw()}
 function draw(){hrt();rq();if(dt==='#res')$('#cnt').textContent=list.length?bn(list.length)+'টি':'';$(dt).innerHTML=list.map((t,k)=>`<button class="tr${cur&&cur.id===t.id?' cur':''}" data-k="${k}"><img loading="lazy" alt=""><div><b></b><small></small></div><em></em><span class="mo">⋯</span></button>`).join('');
- const LL=list.slice();$$(dt+' .tr').forEach((b,k)=>{const t=LL[k];b.dataset.id=t.id;b.querySelector('img').src=t.im||'icon.svg';b.querySelector('b').textContent=t.n;b.querySelector('small').textContent=t.ar;b.querySelector('em').textContent=t.src;b.dataset.s=t.src;b.querySelector('.mo').onclick=e=>{e.stopPropagation();menu(t)};if(t.fn)b.oncontextmenu=e=>{e.preventDefault();if(confirm('“'+t.n+'” লাইব্রেরি থেকে মুছবেন?'))dbx('del',t.fn).then(loadLib)};b.onclick=()=>{q=LL.slice();play(k)}});if(view)vbar()}
+ const LL=list.slice();$$(dt+' .tr').forEach((b,k)=>{const t=LL[k];b.dataset.id=t.id;b.querySelector('img').src=t.im||'icon.svg';b.querySelector('b').textContent=t.n;b.querySelector('small').textContent=t.ar;b.querySelector('em').textContent=t.src;b.dataset.s=t.src;b.querySelector('.mo').onclick=e=>{e.stopPropagation();menu(t)};if(t.fn)b.oncontextmenu=e=>{e.preventDefault();if(confirm('“'+t.n+'” লাইব্রেরি থেকে মুছবেন?'))dbx('del',t.fn).then(loadLib)};b.onclick=()=>{q=LL.slice();play(k)}});if(view){vbar();dragInit()}else if(list.length&&list[0].fn)libBar()}
 const sg=$('#sg'),hideSg=()=>sg.classList.remove('on');
 function hist(t){if(!t)return;let h=L('qh',[]).filter(x=>x!==t);h.unshift(t);S('qh',h.slice(0,12))}
 function ysug(t){return new Promise(r=>{const cb='_ys'+Date.now(),sc=document.createElement('script');
@@ -471,30 +501,57 @@ $('#bpl').onclick=()=>sh('প্লেলিস্ট',[...Object.keys(PLS).map(
 $$('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('#modes button').forEach(x=>x.classList.toggle('on',x===b));$('#q').placeholder=PH[mode];$('#gen').style.display=mode==='all'?'':'none';load($('#q').value.trim())});
 /* নিজের লাইব্রেরি: ফাইল ফোনের ব্রাউজারে সেভ থাকে */
 const DB=new Promise(r=>{try{const o=indexedDB.open('sur',1);o.onupgradeneeded=()=>o.result.createObjectStore('f',{keyPath:'name'});o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch{r(null)}});
-const dbx=async(m,v)=>{if(m==='get')return dbAll();const d=await DB;if(!d)return[];return new Promise(r=>{const s=d.transaction('f',m==='get'?'readonly':'readwrite').objectStore('f'),o=m==='get'?s.getAll():m==='put'?s.put(v):s.delete(v);o.onsuccess=()=>r(o.result||[]);o.onerror=()=>r([])})};
-async function loadLib(){view=null;const r=(await dbx('get')).sort((x,y)=>y.t-x.t);
- list=r.map(f=>({id:'l'+f.name,fn:f.name,n:f.name.replace(/\.[^.]+$/,''),ar:'নিজের ফোন',im:'',u:URL.createObjectURL(f.file),src:'ফোন'}));
- msg(list.length?bn(list.length)+'টি গান সেভ আছে · মুছতে চেপে ধরে রাখুন':'এখনো গান নেই। “গান যোগ” চেপে সব অডিও একবারে বেছে নিন, একবার যোগ করলে অ্যাপে সেভ থাকবে। (লাইব্রেরি ▾ মেনুতে 📂 ফোল্ডার থেকে যোগ-ও আছে)');draw()}
+const dbx=async(m,v)=>{if(m==='get')return dbAll();if(m==='delete')try{caches.open('sur-songs').then(c=>c.delete('/__song/'+encodeURIComponent(v)))}catch{}const d=await DB;if(!d)return[];return new Promise(r=>{const s=d.transaction('f',m==='get'?'readonly':'readwrite').objectStore('f'),o=m==='get'?s.getAll():m==='put'?s.put(v):s.delete(v);o.onsuccess=()=>r(o.result||[]);o.onerror=()=>r([])})};
+let META=L('meta',{}),LIBALL=[],LS={s:'new',f:''};
+async function id3(f){try{const b=new Uint8Array(await f.slice(0,131072).arrayBuffer());if(b[0]!==73||b[1]!==68||b[2]!==51)return{};const ver=b[3],sz=((b[6]&127)<<21)|((b[7]&127)<<14)|((b[8]&127)<<7)|(b[9]&127),end=Math.min(10+sz,b.length),o={};let p=10;
+ const dec=(s,e)=>{const en=b[s];try{return new TextDecoder(en===1?'utf-16':en===2?'utf-16be':en===3?'utf-8':'windows-1252').decode(b.subarray(s+1,e)).replace(/\0/g,'').trim()}catch{return ''}};
+ while(p+10<end){const id=String.fromCharCode(b[p],b[p+1],b[p+2],b[p+3]),fs=ver===4?((b[p+4]&127)<<21)|((b[p+5]&127)<<14)|((b[p+6]&127)<<7)|(b[p+7]&127):(b[p+4]<<24)|(b[p+5]<<16)|(b[p+6]<<8)|b[p+7];if(!fs||fs<0||p+10+fs>b.length||!/^[A-Z0-9]{4}$/.test(id))break;
+  if(id==='TIT2')o.ti=dec(p+10,p+10+fs);else if(id==='TPE1')o.ar=dec(p+10,p+10+fs);else if(id==='TALB')o.al=dec(p+10,p+10+fs);p+=10+fs}return o}catch{return{}}}
+async function loadLib(){view=null;const r=(await dbx('get')).sort((x,y)=>y.t-x.t);let ch=0;
+ for(const f of r){if(!META[f.name]){const m=await id3(f.file),fn=f.name.replace(/\.[^.]+$/,'');if(!m.ar&&/ - /.test(fn)){const s=fn.split(' - ');m.ar=s[0].trim();m.ti=m.ti||s.slice(1).join(' - ').trim()}META[f.name]={ti:m.ti||'',ar:m.ar||'',al:m.al||''};ch=1}}if(ch)S('meta',META);
+ list=r.map(f=>{const m=META[f.name]||{};return{id:'l'+f.name,fn:f.name,n:m.ti||f.name.replace(/\.[^.]+$/,''),ar:m.ar||'নিজের ফোন',al:m.al||'',im:'',u:URL.createObjectURL(f.file),src:'ফোন'}});
+ LIBALL=list.slice();LS.f='';msg(list.length?bn(list.length)+'টি গান সেভ আছে · মুছতে চেপে ধরে রাখুন':'এখনো গান নেই। “নিজের ফোন” চেপে নতুন গান যোগ করুন, একবার যোগ করলে অ্যাপে সেভ থাকবে।');libApply()}
+function libBar(){const d=document.createElement('div');d.style.cssText='margin:4px 0 8px';const c1=document.createElement('div');c1.className='chips';c1.style.margin='0 0 6px';
+ [['new','সাম্প্রতিক'],['name','নাম'],['art','শিল্পী'],['alb','অ্যালবাম']].forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.className=LS.s===k?'on':'';b.onclick=()=>{LS={s:k,f:''};libApply()};c1.append(b)});d.append(c1);
+ if(LS.s==='art'||LS.s==='alb'){const key=LS.s==='art'?'ar':'al',m={};LIBALL.forEach(x=>{const v=x[key]||'অজানা';m[v]=(m[v]||0)+1});const c2=document.createElement('div');c2.className='chips';c2.style.cssText='flex-wrap:nowrap;overflow-x:auto;margin:0;scrollbar-width:none';
+  [['','সব ('+bn(LIBALL.length)+')'],...Object.keys(m).sort((x,y)=>m[y]-m[x]||x.localeCompare(y)).map(v=>[v,v+' ('+bn(m[v])+')'])].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.style.flex='none';b.className=LS.f===v?'on':'';b.onclick=()=>{LS.f=v;libApply()};c2.append(b)});d.append(c2)}
+ $(dt).prepend(d)}
+function libApply(){let l=LIBALL.slice();const key=LS.s==='art'?'ar':LS.s==='alb'?'al':'';if(LS.s==='name')l.sort((x,y)=>x.n.localeCompare(y.n,'bn'));else if(key){if(LS.f!=='')l=l.filter(x=>(x[key]||'অজানা')===LS.f);l.sort((x,y)=>(x[key]||'').localeCompare(y[key]||'','bn')||x.n.localeCompare(y.n,'bn'))}list=l;draw()}
 let dbBad=0;
 async function dbAll(){const d=await DB;if(!d)return[];
  const keys=await new Promise(r=>{try{const q=d.transaction('f','readonly').objectStore('f').getAllKeys();q.onsuccess=()=>r(q.result||[]);q.onerror=e=>{e.preventDefault();r([])}}catch{r([])}}),out=[],bad=[];
- for(const k of keys){const rec=await new Promise(r=>{try{const tx=d.transaction('f','readonly'),q=tx.objectStore('f').get(k);q.onsuccess=()=>r(q.result);q.onerror=e=>{e.preventDefault();r(null)};tx.onabort=()=>r(null)}catch{r(null)}});
+ for(const k of keys){if(String(k).startsWith('__'))continue;const rec=await new Promise(r=>{try{const tx=d.transaction('f','readonly'),q=tx.objectStore('f').get(k);q.onsuccess=()=>r(q.result);q.onerror=e=>{e.preventDefault();r(null)};tx.onabort=()=>r(null)}catch{r(null)}});
   let ok=false;if(rec&&rec.file){try{await rec.file.slice(0,4).arrayBuffer();ok=true}catch{}}if(ok)out.push(rec);else bad.push(k)}
  dbBad=bad.length;if(bad.length){for(const k of bad){try{await new Promise(r=>{const x=d.transaction('f','readwrite');x.objectStore('f').delete(k);x.oncomplete=x.onerror=x.onabort=()=>r()})}catch{}}setTimeout(()=>toast('⚠️ '+bn(bad.length)+'টি নষ্ট সেভ (আগের ভার্সনের) সরানো হয়েছে। ওগুলো আবার যোগ করুন'),900)}
- return out}
-const dbPut=async rec=>{const d=await DB;if(!d)return 'IndexedDB চালু নেই';return new Promise(r=>{try{const x=d.transaction('f','readwrite');x.objectStore('f').put(rec);x.oncomplete=()=>r('');x.onerror=()=>r((x.error&&x.error.name)||'ত্রুটি');x.onabort=()=>r((x.error&&x.error.name)||'বাতিল')}catch(e){r(e.name||'ত্রুটি')}})};
+ try{const c=await caches.open('sur-songs');for(const rq of await c.keys()){const nm=decodeURIComponent(new URL(rq.url).pathname.split('/__song/')[1]||'');if(!nm||nm.startsWith('__')||out.some(x=>x.name===nm))continue;const rs=await c.match(rq);if(!rs)continue;out.push({name:nm,file:await rs.blob(),t:+rs.headers.get('x-t')||0})}}catch{}
+ return out.filter(x=>!String(x.name).startsWith('__'))}
+async function cachePut(rec){try{const c=await caches.open('sur-songs');await c.put('/__song/'+encodeURIComponent(rec.name),new Response(rec.file,{headers:{'content-type':rec.file.type||'audio/mpeg','x-t':String(rec.t||0)}}));return 1}catch{return 0}}
+const dbPut=async rec=>{const e=await dbPutIdb(rec),c=await cachePut(rec);return e&&!c?e:''};
+const dbPutIdb=async rec=>{const d=await DB;if(!d)return 'IndexedDB চালু নেই';return new Promise(r=>{try{const x=d.transaction('f','readwrite');x.objectStore('f').put(rec);x.oncomplete=()=>r('');x.onerror=()=>r((x.error&&x.error.name)||'ত্রুটি');x.onabort=()=>r((x.error&&x.error.name)||'বাতিল')}catch(e){r(e.name||'ত্রুটি')}})};
 async function addFiles(fs){fs=fs.filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|aac|ogg|opus|wav|flac|wma)$/i.test(f.name));if(!fs.length)return toast('কোনো অডিও ফাইল পাওয়া যায়নি');try{navigator.storage&&navigator.storage.persist&&await navigator.storage.persist()}catch{}
  let ok=0,bad=0,why='';for(const f of fs){let bl=f;try{bl=new Blob([await f.arrayBuffer()],{type:f.type||'audio/mpeg'})}catch{}
   const er=await dbPut({name:f.name,file:bl,t:f.lastModified||Date.now()});if(er){bad++;why=er}else ok++;if((ok+bad)%10===0)toast('সেভ হচ্ছে '+bn(ok+bad)+'/'+bn(fs.length)+'…')}
  const saved=(await dbx('get')).length;await loadLib();
  toast(bad?'⚠️ '+bn(ok)+'টি সেভ হলো, '+bn(bad)+'টি হলো না ('+why+')':bn(ok)+'টি গান সেভ হলো ✓ (মোট '+bn(saved)+'টি)');storeWarn()}
+async function persistTest(){localStorage.setItem('ptest','1');await dbPutIdb({name:'__ptest',file:new Blob(['x']),t:1});await cachePut({name:'__ptest',file:new Blob(['x']),t:1});location.hash='#ptest';alert('টেস্ট লেখা হলো। এখন পাতা রিফ্রেশ করুন, ফলাফল নিজে দেখাবে।')}
+async function persistCheck(){history.replaceState(null,'',location.pathname+location.search);const ls=localStorage.getItem('ptest')==='1';let idb=false,ca=false;
+ try{const d=await DB;idb=await new Promise(r=>{const q=d.transaction('f','readonly').objectStore('f').get('__ptest');q.onsuccess=()=>r(!!q.result);q.onerror=e=>{e.preventDefault();r(false)}})}catch{}
+ try{ca=!!(await(await caches.open('sur-songs')).match('/__song/__ptest'))}catch{}
+ localStorage.removeItem('ptest');alert('রিফ্রেশের পর টিকেছে?\\nছোট সেভ (localStorage): '+(ls?'✓':'✗')+'\\nগানের ডেটাবেস (IndexedDB): '+(idb?'✓':'✗')+'\\nক্যাশ স্টোরেজ: '+(ca?'✓':'✗'))}
+if(location.hash==='#ptest')setTimeout(persistCheck,1500);
 async function libDiag(){try{const n=(await dbx('get')).length,e=await navigator.storage.estimate(),p=await navigator.storage.persisted();toast('সেভ আছে '+bn(n)+'টি'+(dbBad?' (নষ্ট '+bn(dbBad)+'টি সরানো)':'')+' · ব্যবহৃত '+bn(Math.round((e.usage||0)/1048576))+' MB / সীমা '+bn(Math.round((e.quota||0)/1048576))+' MB · স্থায়ী সেভ: '+(p?'হ্যাঁ':'না'))}catch{toast('ব্রাউজার তথ্য দিতে পারছে না')}}
 async function storeWarn(){try{if(!(await navigator.storage.persisted()))setTimeout(()=>toast('⚠️ এই ব্রাউজার/ভিউয়ারে সেভ করা গান নিজে মুছে যেতে পারে। Chrome-এ “অ্যাপ ইনস্টল” করে সেখান থেকে খুলুন।'),2500)}catch{}}
 $('#lf').onchange=e=>{const fs=[...e.target.files];e.target.value='';addFiles(fs)};
 $('#lfd').onchange=e=>{const fs=[...e.target.files];e.target.value='';addFiles(fs)};
 $('#lib').onclick=()=>$('#lf').click();
-$('#myph').onclick=async()=>{if(NATIVE&&await nativeLib())return;const n=(await dbx('get')).length;
- sh('📱 নিজের ফোনের গান',[[n?'▶ সেভ করা গান শুনুন ('+bn(n)+'টি)':'এখনো কোনো গান সেভ নেই',()=>{if(n){show('home');loadLib()}else toast('আগে “নতুন গান যোগ করুন” চাপুন')}],['➕ নতুন গান যোগ করুন',()=>$('#lf').click()],['📂 ফোল্ডার থেকে যোগ করুন',()=>$('#lfd').click()]].concat(n?[]:[['ℹ️ আগে যোগ করা গান কেন নেই?',()=>toast('গান প্রতিটি ওয়েব-ঠিকানায় আলাদা সেভ হয়। আগে অন্য ঠিকানা/ফাইল থেকে খুলে যোগ করলে এখানে আসবে না। এই ঠিকানায় একবার যোগ করুন।')]]).concat([['🔎 সেভ ঠিক আছে কিনা দেখুন',libDiag],['বন্ধ']]))};
+$('#myph').onclick=async()=>{if(NATIVE&&await nativeLib())return;const r=await dbx('get');phoneSheet(r.length,r.reduce((s,x)=>s+((x.file&&x.file.size)||0),0)/1048576)};
+function phoneSheet(n,mb){const old=$('#phs');if(old)old.remove();const o=document.createElement('div');o.id='phs';
+ o.innerHTML='<div class="phb"></div><div class="phc"><i class="phg"></i><div class="pht"><span>📱</span><div><b>নিজের ফোনের গান</b><small>আপনার ফোনের গান, শুধু আপনার জন্য</small></div></div><button class="pha pa1"><span class="pai">▶</span><div><b>সেভ করা গান শুনুন</b><small></small></div></button><button class="pha pa2"><span class="pai">＋</span><div><b>নতুন গান যোগ করুন</b><small>ফোন থেকে অডিও বেছে নিন</small></div></button><button class="phx">বন্ধ</button></div>';
+ document.body.append(o);const sz=mb>=1?bn(mb.toFixed(1))+' MB':bn(Math.round(mb*1024))+' KB';o.querySelector('.pa1 small').textContent=n?bn(n)+'টি গান · '+sz:'এখনো কোনো গান নেই';if(!n)o.querySelector('.pa1').style.opacity='.5';
+ const cl=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),420)};o.querySelector('.phb').onclick=o.querySelector('.phx').onclick=cl;
+ o.querySelector('.pa1').onclick=()=>{if(!n)return toast('আগে “নতুন গান যোগ করুন” চাপুন');cl();show('home');loadLib()};o.querySelector('.pa2').onclick=()=>{cl();$('#lf').click()};
+ const c=o.querySelector('.phc'),g=o.querySelector('.phg');let y0=0,dy=0;g.ontouchstart=e=>{y0=e.touches[0].clientY;c.style.transition='none'};g.ontouchmove=e=>{dy=Math.max(0,e.touches[0].clientY-y0);c.style.transform='translateY('+dy+'px)'};g.ontouchend=()=>{c.style.transition='';c.style.transform='';if(dy>90)cl();dy=0};
+ requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')))};
 let shuf=false;$('#shf').onclick=()=>{shuf=!shuf;$('#shf').classList.toggle('on',shuf);toast(shuf?'শাফল চালু':'শাফল বন্ধ');if(shuf&&list.length&&!cur){q=list.slice();play(Math.random()*q.length|0)}};
 /* প্লে + YouTube */
 const ytw=$('#ytw');let ytp,yq,ytst=0,ytfrom=0;$('#ytx').onclick=()=>{try{ytp&&ytp.pauseVideo&&ytp.pauseVideo()}catch{}ytw.classList.add('hid')};
@@ -652,7 +709,7 @@ $('#sh').onclick=async()=>{const f=await file();try{if(navigator.canShare&&navig
 $('#sv').onclick=async()=>{const f=await file(),u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;l.click()};
 /* রেডিও ও টিভি ট্যাব */
 let rl=0;
-const RP={news:['tag=news&language=bengali','tag=news&countrycode=BD','name=news&language=bengali'],bn:['language=bengali'],bd:['countrycode=BD'],kol:['countrycode=IN&language=bengali'],isl:['tag=islamic&language=bengali','name=quran%20bangla'],en:['name=bbc%20world%20service','tag=news&language=english']};
+const RP={news:['tag=news&language=bengali','tag=news&countrycode=BD','name=news&language=bengali'],bn:['language=bengali'],bd:['countrycode=BD'],kol:['countrycode=IN&language=bengali'],isl:['tag=islamic&language=bengali','name=quran%20bangla'],en:['name=bbc%20world%20service','tag=news&language=english'],hi:['language=hindi','tag=bollywood','name=vividh%20bharati'],ind:['countrycode=IN&tag=news','countrycode=IN&language=hindi&tag=news'],spt:['tag=sports','name=cricket','tag=football'],old:['tag=oldies','tag=retro','name=old%20hindi%20songs'],qur:['tag=quran','name=quran'],lofi:['tag=lofi','tag=chillout']};
 async function loadSec(sel,fn){dt=sel;view=null;msg('লোড হচ্ছে…');list=[];
  const r=(await Promise.allSettled(fn())).map(x=>x.status==='fulfilled'?x.value:[]),seen=new Set();
  r.flat().forEach(t=>{if(!seen.has(t.id)){seen.add(t.id);list.push(t)}});
@@ -663,19 +720,19 @@ $('#rgo').onclick=()=>{$('#nwc').hidden=true;$('#rres').hidden=false;$('#rmsg').
 $('#rq').onkeydown=e=>e.key==='Enter'&&$('#rgo').click();
 /* ফিল্টার ড্রপডাউন */
 const MN={all:'🎵 সব গান',radio:'📻 রেডিও',pod:'🎙️ পডকাস্ট',live:'🎤 লাইভ কনসার্ট',rec:'📀 পুরনো রেকর্ড',book:'📚 অডিওবুক'};
-$('#fm').onclick=()=>sh('কী শুনবেন?',[...Object.entries(MN).map(([m,l])=>[l,()=>{$(`#modes [data-m=${m}]`).click();$('#fm').textContent=l+' ▾';$('#fg').style.display=m==='all'?'':'none'}]),['বন্ধ']]);
+$('#fm').onclick=()=>sh('কী শুনবেন?',[...Object.entries(MN).map(([m,l])=>[l,()=>{$(`#modes [data-m=${m}]`).click();$('#fm').textContent=ne(l)+' ▾';$('#fg').style.display=m==='all'?'':'none'}]),['বন্ধ']],1);
 const MD=['😌 শান্ত বাংলা গান','🌧️ বৃষ্টির দিনের গান','💕 রোমান্টিক বাংলা গান','🚗 ভ্রমণের গান','🕰️ পুরনো দিনের গান','💪 ওয়ার্কআউট গান','😢 মন খারাপের গান'];
-$('#fg').onclick=()=>sh('জনরা ও মুড',[...MD.map(m=>[m,()=>{$('#q').value=m.slice(3);$('#fg').textContent=m.split(' ')[0]+' মুড ▾';$('#go').click()}]),...$$('#gen button').map(b=>[b.textContent,()=>{b.click();$('#fg').textContent='🎼 '+b.textContent+' ▾'}]),['বন্ধ']]);
-$('#fl').onclick=()=>sh('লাইব্রেরি',[['✨ আজকের মিক্স',dailyMix],['❤️ ফেভারিট',()=>$('#bfv').click()],['🎼 প্লেলিস্ট',()=>$('#bpl').click()],['🕘 সম্প্রতি শোনা',()=>{show('home');view=null;list=RPL.slice();msg(list.length?'সম্প্রতি শোনা গান':'এখনো কিছু শোনা হয়নি');draw()}],['📱 নিজের ফোনের গান',()=>$('#myph').click()],['➕ আরও গান যোগ',()=>$('#lf').click()],['📂 ফোল্ডার থেকে যোগ',()=>$('#lfd').click()],['বন্ধ']]);
+$('#fg').onclick=()=>sh('জনরা ও মুড',[...MD.map(m=>[m,()=>{$('#q').value=ne(m);$('#fg').textContent=ne(m).split(' ')[0]+' মুড ▾';$('#go').click()}]),...$$('#gen button').map(b=>[b.textContent,()=>{b.click();$('#fg').textContent=ne(b.textContent)+' ▾'}]),['বন্ধ']],1);
+$('#fl').onclick=()=>sh('লাইব্রেরি',[['আজকের মিক্স',dailyMix],['ফেভারিট',()=>$('#bfv').click()],['প্লেলিস্ট',()=>$('#bpl').click()],['সম্প্রতি শোনা',()=>{show('home');view=null;list=RPL.slice();msg(list.length?'সম্প্রতি শোনা গান':'এখনো কিছু শোনা হয়নি');draw()}],['নিজের ফোনের গান',()=>$('#myph').click()],['বন্ধ']],1);
 /* লাইভ টিভি (IPTV · HLS) */
 let tvl=0,tvA=[],tvC='news',hls,TVB=L('tvb',{}),TVF=L('tvf',[]),TVR=L('tvr',[]),tvCur=null;const tvv=$('#tvv');
 function m3u(t,out){let m=null;t.split(/\r?\n/).forEach(l=>{l=l.trim();if(l.startsWith('#EXTINF')){m={n:(l.split(',').pop()||'').trim(),lg:(l.match(/tvg-logo="([^"]*)"/)||[])[1]||'',g:(l.match(/group-title="([^"]*)"/)||[])[1]||''}}else if(m&&/^https:/.test(l)){m.u=l;out.push(m);m=null}else if(l&&l[0]!=='#')m=null})}
 async function tvLoad(){$('#tvg').textContent='লোড হচ্ছে…';const r=[];
- for(const u of ['countries/bd','languages/ben','languages/hin']){try{const x=[];m3u(await(await fetch('https://iptv-org.github.io/iptv/'+u+'.m3u')).text(),x);if(u==='languages/hin')x.forEach(c=>c.h=1);r.push(...x)}catch{}}
+ for(const u of ['countries/bd','languages/ben','languages/hin','countries/in','categories/sports']){try{const x=[];m3u(await(await fetch('https://iptv-org.github.io/iptv/'+u+'.m3u')).text(),x);if(u==='languages/hin')x.forEach(c=>c.h=1);if(u==='countries/in')x.forEach(c=>c.i=1);if(u==='categories/sports')x.forEach(c=>c.sp=1);r.push(...x)}catch{}}
  const seen=new Set();tvA=r.filter(c=>{const k=c.n.toLowerCase();if(seen.has(k))return 0;seen.add(k);return 1});
  tvA.forEach(c=>{if(TVB[c.u]>Date.now()-2592e5)c.bad=1});if(!tvA.length)$('#tvg').textContent='চ্যানেল তালিকা আনা গেল না। ইন্টারনেট দেখে আবার ট্যাবে আসুন।';else tvDraw()}
 const NW=/news|jamuna|24|ekattor|somoy|dbc|independent|desh|republic|ananda|ghanta|tv9|ntv|khobor/i;
-function tvOk(c,f){if(!f){if(tvC==='fav')return TVF.includes(c.u);if(tvC==='rec')return TVR.includes(c.u);if(tvC==='hin')return !!c.h}if(f||tvC==='all')return 1;const g=c.g;return tvC==='news'?/news/i.test(g)||NW.test(c.n):tvC==='ent'?/entertainment|general|series|comedy|kids|lifestyle/i.test(g):tvC==='mus'?/music/i.test(g):/movie|classic/i.test(g)}
+function tvOk(c,f){if(!f){if(tvC==='fav')return TVF.includes(c.u);if(tvC==='rec')return TVR.includes(c.u);if(tvC==='hin')return !!c.h;if(tvC==='ind')return !!(c.i||c.h);if(tvC==='spt')return !!c.sp}if(f||tvC==='all')return 1;const g=c.g;return tvC==='news'?/news/i.test(g)||NW.test(c.n):tvC==='ent'?/entertainment|general|series|comedy|kids|lifestyle/i.test(g):tvC==='mus'?/music/i.test(g):/movie|classic/i.test(g)}
 function tvDraw(){const f=$('#tfq').value.trim().toLowerCase(),e=$('#tvg');e.innerHTML='';
  tvA.filter(c=>(!f||c.n.toLowerCase().includes(f))&&tvOk(c,f)).sort((x,y)=>(x.bad?1:0)-(y.bad?1:0)||(tvC==='rec'?TVR.indexOf(x.u)-TVR.indexOf(y.u):0)).forEach(c=>{const b=document.createElement('button');b.className='tvc'+(c.bad?' bad':'');b.innerHTML='<img alt=""><span></span>';b.querySelector('img').src=c.lg||'icon.svg';b.querySelector('img').onerror=function(){this.src='icon.svg'};b.lastChild.textContent=c.n;b.onclick=()=>tvPlay(c,b);e.append(b)});
  if(!e.children.length)e.textContent='কিছু পাওয়া যায়নি।'}
@@ -932,9 +989,9 @@ async function lyGet(){if(!cur)return;const e=$('#lyr');e.textContent='খুঁ
  try{const r=await(await fetch('https://lrclib.net/api/search?q='+encodeURIComponent((c(cur.n)+' '+(cur.src==='YouTube'?'':c(cur.ar))).trim()))).json(),x=r.find(z=>z.syncedLyrics)||r.find(z=>z.plainLyrics);
   if(!x){e.innerHTML='<small>এই গানের লিরিক্স পাওয়া যায়নি।</small>';return}
   e.innerHTML='';LY=x.syncedLyrics?x.syncedLyrics.split('\n').map(l=>{const m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)/);return m?{t:+m[1]*60+ +m[2],x:m[3].trim()}:null}).filter(Boolean):x.plainLyrics.split('\n').map(x=>({t:-1,x}));
-  LY.forEach(l=>{const d=document.createElement('div');d.textContent=l.x||'♪';d.style.cssText='padding:2px 0;opacity:.6;transition:.2s';l.e=d;e.append(d)})}catch{e.innerHTML='<small>লিরিক্স আনা গেল না।</small>'}}
+  LY.forEach(l=>{const d=document.createElement('div');d.textContent=l.x||'♪';d.style.cssText='padding:5px 8px;opacity:.5;transition:all .25s;border-radius:10px;cursor:'+(l.t>=0?'pointer':'default');if(l.t>=0)d.onclick=()=>{try{if(cur.vid&&ytp&&ytp.seekTo)ytp.seekTo(l.t,true);else a.currentTime=l.t}catch{}};l.e=d;e.append(d)})}catch{e.innerHTML='<small>লিরিক্স আনা গেল না।</small>'}}
 setInterval(()=>{if(!LY.length||LY[0].t<0||!$('#full').classList.contains('open'))return;const t=cur&&cur.vid&&ytp&&ytp.getCurrentTime?ytp.getCurrentTime():a.currentTime;let k=-1;LY.forEach((l,j)=>{if(l.t<=t)k=j});
- LY.forEach((l,j)=>{l.e.style.opacity=j===k?1:.6;l.e.style.fontWeight=j===k?700:400;l.e.style.color=j===k?'var(--ac)':''});if(k>=0&&k!==lyk){lyk=k;LY[k].e.scrollIntoView({block:'center',behavior:'smooth'})}},400);
+ LY.forEach((l,j)=>{const on=j===k;l.e.style.opacity=on?1:Math.abs(j-k)===1?.75:j<k?.3:.5;l.e.style.fontWeight=on?700:400;l.e.style.fontSize=on?'1.2em':'1em';l.e.style.color=on?'var(--ac)':'';l.e.style.transform=on?'scale(1.04)':'';l.e.style.textShadow=on?'0 0 18px color-mix(in srgb,var(--ac) 45%,transparent)':''});if(k>=0&&k!==lyk){lyk=k;LY[k].e.scrollIntoView({block:'center',behavior:'smooth'})}},200);
 lyReset();
 async function newsGo(u){const e=$('#nl');e.innerHTML='<small>লোড হচ্ছে…</small>';
  try{const j=await(await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u))).json();if(j.status!=='ok')throw 0;e.innerHTML='';
@@ -999,6 +1056,9 @@ async function ytx(q,o={}){if(YT2){try{const p=new URLSearchParams({q,sort:o.sor
   if(Array.isArray(j)&&j.length)return j.map(t=>({id:'y'+t.id,vid:t.id,n:t.n,ar:[t.ar,agoB(t.ageH),vwB(t.views)].filter(Boolean).join(' · '),im:t.im,src:'YouTube',ageH:t.ageH,vw:t.views}))}catch{}}
  return yt(q)}
 const MQ={
+ serialb:{q:['Star Jalsha serial full episode','Zee Bangla serial full episode','Colors Bangla serial episode','বাংলা সিরিয়াল পূর্ণ পর্ব'],min:15},
+ serialh:{q:['Star Plus serial full episode','Zee TV serial full episode','Colors TV serial full episode','Sony TV serial episode'],min:15},
+ fb:{q:['UEFA Champions League highlights','La Liga highlights','Champions League goals','Barcelona Real Madrid highlights'],min:3},
  bengali:{q:['বাংলা ফুল মুভি','আয়নাবাজি ফুল মুভি','চঞ্চল চৌধুরী ফুল মুভি','বাংলাদেশি সিনেমা ফুল মুভি','বাংলা সিনেমা ফুল মুভি ২০২৬'],min:60},
  natok:{q:['বাংলা নতুন নাটক ২০২৬','জোভান নতুন নাটক','সাফা কবির নতুন নাটক','শামীম নতুন নাটক','তৌসিফ মাহবুব নতুন নাটক','অপূর্ব নতুন নাটক','তটিনী নতুন নাটক'],sort:'date',min:15,rank:'date'},
  classic:{q:['হুমায়ূন আহমেদ নাটক','হুমায়ূন আহমেদ সিনেমা ফুল মুভি','পুরনো বাংলা সিনেমা ফুল মুভি','বিটিভি পুরনো নাটক','আয়নাবাজি','classic movie full free'],min:20},
@@ -1031,12 +1091,25 @@ function moodOf(s){s=s.toLowerCase();return /মন খারাপ|ভালো
 const slotOf=h=>h<5?'n':h<12?'m':h<17?'d':h<21?'e':'n';
 function phLog(t){try{const a=String(t.ar||'').split(' · ')[0].trim().slice(0,40);if(!a||a==='—'||/রেডিও|radio/i.test(t.src||''))return;const ph=L('ph',{}),s=slotOf(new Date().getHours()),o=ph[s]=ph[s]||{};o[a]=(o[a]||0)+1;
  const k=Object.entries(o).sort((x,y)=>y[1]-x[1]).slice(0,30);ph[s]=Object.fromEntries(k);S('ph',ph)}catch{}}
-function habit(){const o=L('ph',{})[slotOf(new Date().getHours())]||{},r=Object.entries(o).filter(x=>x[1]>=2).sort((x,y)=>y[1]-x[1]).slice(0,3);if(!r.length)return '';let w=Math.random()*r.reduce((s,x)=>s+x[1],0);for(const x of r){w-=x[1];if(w<=0)return x[0]}return r[0][0]}
+let WX=L('wx',null);
+const WXQ={rain:['বৃষ্টির দিনের জন্য',['বৃষ্টির দিনের বাংলা গান','বর্ষার গান','rainy day bangla songs']],hot:['গরমের দিনের জন্য',['শান্ত বাংলা গান','শীতল গজল','bangla lofi']],cold:['শীতের জন্য',['শীতের সকালের গান','winter bangla songs']]};
+const pickW=k=>{const a=WXQ[k][1];return a[Math.floor(Math.random()*a.length)]},wxKey=()=>L('wxon',0)&&WX&&Date.now()-WX.ts<108e5&&WX.k?WX.k:'';
+async function wxLoad(){if(!L('wxon',0)||(WX&&Date.now()-WX.ts<108e5))return;try{const pos=await new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(ok,no,{timeout:8000,maximumAge:18e5}):no());
+ const w=await(await fetch('https://api.open-meteo.com/v1/forecast?latitude='+pos.coords.latitude.toFixed(2)+'&longitude='+pos.coords.longitude.toFixed(2)+'&current=temperature_2m,weather_code')).json(),c=w.current.weather_code,tp=w.current.temperature_2m;
+ WX={ts:Date.now(),k:(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95?'rain':tp>=34?'hot':tp<=16?'cold':''};S('wx',WX)}catch{}}
+{const w=$('#wxon');w.checked=!!L('wxon',0);w.onchange=async()=>{S('wxon',w.checked?1:0);if(w.checked){toast('লোকেশনের অনুমতি দিন');await wxLoad();if(!WX){w.checked=false;S('wxon',0);toast('লোকেশন পাওয়া যায়নি')}}surShelf(1)}}
+let SG=L('sg',{});
+const sgKey=t=>String((t&&t.ar)||'').split(' · ')[0].trim().slice(0,40);
+function sgAdd(t,d){const k=sgKey(t);if(!k||k==='—'||/রেডিও/.test(t.src||'')||t.nat||t.fn)return;const o=SG[k]=SG[k]||{p:0,n:0};if(d>0)o.p+=d;else o.n+=-d;const e=Object.entries(SG);if(e.length>80){e.sort((x,y)=>(y[1].p+y[1].n)-(x[1].p+x[1].n));SG=Object.fromEntries(e.slice(0,60))}S('sg',SG)}
+const sgBad=t=>{const o=SG[sgKey(t)];return !!o&&o.n-o.p>=2};
+{const _p=play;play=function(k){const pr=cur;let el=0,du=0;try{if(pr&&pr.vid&&ytp&&ytp.getCurrentTime){el=ytp.getCurrentTime();du=ytp.getDuration()}else{el=a.currentTime;du=a.duration}}catch{}
+ const nt=(q||[])[k];if(pr&&nt&&el>0){if(nt.id!==pr.id){const r=du>0&&isFinite(du)?el/du:0;if(r>=.85)sgAdd(pr,1);else if(el<25||r<.3)sgAdd(pr,-1)}else if(el>20)sgAdd(pr,2)}return _p.apply(this,arguments)}}
+function habit(){const o=L('ph',{})[slotOf(new Date().getHours())]||{},sc=x=>{const g=SG[x[0]]||{p:0,n:0};return x[1]+2*g.p-3*g.n},r=Object.entries(o).filter(x=>x[1]>=2).map(x=>[x[0],sc(x)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,3);if(!r.length)return '';let w=Math.random()*r.reduce((s,x)=>s+x[1],0);for(const x of r){w-=x[1];if(w<=0)return x[0]}return r[0][0]}
 function timeMood(){const h=new Date().getHours();return h<5||h>=22?'calm':h<12?'calm':h<17?'happy':'love'}
 let SUR=null,sbT=0;
-async function surShelf(force){const u=L('um',null),fresh=!!(u&&u.k&&MOODS[u.k]&&Date.now()-u.ts<864e5),k=fresh?u.k:timeMood(),m=MOODS[k],qs=m[1],ha=fresh?'':habit(),qq=ha?ha+' গান':u&&fresh&&u.q?u.q:qs[Math.floor(Math.random()*qs.length)],
- title=fresh?'আপনার মুড: '+m[0]:ha?'এই সময়ে আপনি যা শোনেন: '+ha:'এখনকার জন্য: '+m[0];
- try{const r=(await yt(qq)).slice(0,8);if(!r.length)return;SUR={title,ico:m[0].split(' ')[0],r,fresh};surBubble(true,force)}catch{}}
+async function surShelf(force){const u=L('um',null),fresh=!!(u&&u.k&&MOODS[u.k]&&Date.now()-u.ts<864e5),k=fresh?u.k:timeMood(),m=MOODS[k],qs=m[1],wk=fresh?'':wxKey(),ha=fresh||wk?'':habit(),qq=wk?pickW(wk):ha?ha+' গান':u&&fresh&&u.q?u.q:qs[Math.floor(Math.random()*qs.length)],
+ title=fresh?'আপনার মুড: '+m[0]:wk?WXQ[wk][0]:ha?'এই সময়ে আপনি যা শোনেন: '+ha:'এখনকার জন্য: '+m[0];
+ try{const rr=await yt(qq),fl=rr.filter(x=>!sgBad(x)),r=(fl.length>=3?fl:rr).slice(0,8);if(!r.length)return;SUR={title,ico:m[0].split(' ')[0],r,fresh};surBubble(true,force)}catch{}}
 let sbPos=null;
 function surBubble(msg,force){if(!SUR)return;let m=$('#sbm');
  if(!m){m=document.createElement('div');m.id='sbm';m.innerHTML='<img alt=""><div><b></b><small></small></div>';document.body.append(m);
@@ -1069,11 +1142,29 @@ function micMood(){if(!SR){toast('এই ব্রাউজারে ভয়�
  r.onerror=()=>toast('শোনা গেল না। মাইকের অনুমতি দিয়ে আবার চেষ্টা করুন');r.onend=()=>b.textContent='🎙️ মুড বলুন';try{r.start()}catch{r.onend()}}
 {const b=document.createElement('button');b.id='mmic';b.textContent='🎙️ মুড বলুন';b.style.cssText='border-color:var(--ac);color:var(--ac)';b.onclick=()=>{if(SUR)surMsg(1);micMood()};$('#mood').prepend(b)}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
-setTimeout(()=>surShelf(),1200);
+setTimeout(()=>wxLoad().finally(()=>surShelf()),1200);
 /* Android অ্যাপে: ফোনের সব অডিও অটো স্ক্যান (MediaStore) */
 async function nativeLib(quiet){if(!MS)return false;try{const r=await MS.scan({quiet:!!quiet});if(!r.granted){if(!quiet)toast('অডিও পড়ার অনুমতি দিতে হবে (ফোন সেটিংস → অ্যাপ → সুর → অনুমতি)');return false}
  view=null;list=r.tracks.map(x=>({id:'n'+x.id,n:x.title||String(x.path).split('/').pop(),ar:!x.artist||/^<unknown>$/i.test(x.artist)?'নিজের ফোন':x.artist,im:'',u:Capacitor.convertFileSrc('file://'+encodeURI(x.path).replace(/#/g,'%23').replace(/\?/g,'%3F')),src:'ফোন',nat:1}));
  show('home');msg(bn(list.length)+'টি গান পাওয়া গেছে (ফোনের সব অডিও, নিজে থেকে)');draw();return true}catch(e){if(!quiet)toast('ফোনের গান স্ক্যান করা গেল না');return false}}
+/* ড্র্যাগ সাজানো, প্লেলিস্ট শেয়ার, লিরিক্স বড় করা */
+function dragInit(){if(!view)return;const rows=$$(dt+' .tr'),l=view.t==='fv'?FV:(PLS[view.n]||[]);if(!rows.length||rows.length!==l.length)return;
+ rows.forEach((r,i)=>{const h=document.createElement('span');h.textContent='≡';h.style.cssText='flex:none;font-size:22px;opacity:.55;padding:8px 6px;touch-action:none;cursor:grab;user-select:none';h.onclick=e=>e.stopPropagation();r.prepend(h);
+  h.onpointerdown=e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);const y0=e.clientY,hs=rows.map(x=>x.getBoundingClientRect()),h0=hs[i].height;r.style.position='relative';r.style.zIndex=5;r.style.opacity='.85';let to=i;
+   h.onpointermove=ev=>{const dy=ev.clientY-y0;r.style.transform='translateY('+dy+'px)';const c=hs[i].top+hs[i].height/2+dy;to=hs.findIndex(b=>c<b.top+b.height);if(to<0)to=hs.length-1;rows.forEach((x,j)=>{if(j===i)return;let s=0;if(i<to&&j>i&&j<=to)s=-h0;else if(i>to&&j>=to&&j<i)s=h0;x.style.transition='transform .15s';x.style.transform=s?'translateY('+s+'px)':''})};
+   h.onpointerup=h.onpointercancel=()=>{h.onpointermove=h.onpointerup=h.onpointercancel=null;if(to!==i){const[m]=l.splice(i,1);l.splice(to,0,m);S(view.t==='fv'?'fv':'pls',view.t==='fv'?FV:PLS)}showView()}}})}
+async function plShare(l){const name=view.t==='fv'?'ফেভারিট':view.n,tr=l.filter(x=>x.vid&&x.src==='YouTube').slice(0,40);if(!tr.length)return toast('শুধু ইউটিউবের গান শেয়ার করা যায়, ফোনের গান নয়');
+ const b=btoa(unescape(encodeURIComponent(JSON.stringify({n:name,t:tr.map(x=>[x.vid,x.n,x.ar])})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),url=location.origin+location.pathname+'#pl='+b;
+ if(url.length>7000)return toast('প্লেলিস্ট বড়, কিছু গান সরিয়ে শেয়ার করুন');
+ try{if(navigator.share){await navigator.share({title:'সুর প্লেলিস্ট: '+name,text:name+' ('+bn(tr.length)+'টি গান)',url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);toast('লিংক কপি হয়েছে, বন্ধুকে পাঠান')}catch{prompt('এই লিংক কপি করুন',url)}}
+function plImport(){const h=location.hash;if(!/^#pl=/.test(h))return;history.replaceState(null,'',location.pathname+location.search);
+ try{const j=JSON.parse(decodeURIComponent(escape(atob(h.slice(4).replace(/-/g,'+').replace(/_/g,'/')))));
+  const tr=(Array.isArray(j.t)?j.t:[]).slice(0,40).filter(x=>Array.isArray(x)&&/^[\w-]{6,20}$/.test(String(x[0]))).map(x=>({id:'y'+x[0],vid:String(x[0]),n:String(x[1]||'').slice(0,120),ar:String(x[2]||'').slice(0,80),im:'https://i.ytimg.com/vi/'+x[0]+'/mqdefault.jpg',src:'YouTube'}));
+  if(!tr.length)return;const nm=String(j.n||'শেয়ার করা').slice(0,40);if(!confirm('“'+nm+'” প্লেলিস্টটি ('+bn(tr.length)+'টি গান) আপনার লাইব্রেরিতে যোগ করবেন?'))return;
+  let k=nm,i=2;while(Object.hasOwn(PLS,k)||k==='__proto__')k=nm+' '+(i++);PLS[k]=tr;S('pls',PLS);toast('প্লেলিস্ট যোগ হলো ✓');view={t:'pl',n:k};show('home');showView()}catch{toast('লিংকটা ঠিক নেই')}}
+setTimeout(plImport,900);
+$('#lyx').onclick=()=>{const e=$('#lyr'),big=e.style.maxHeight==='62vh';e.style.maxHeight=big?'260px':'62vh';$('#lyx').textContent=big?'বড় করুন':'ছোট করুন'};
 /* ডেইলি ব্রিফ, EQ প্রিসেট, রেডিও রেকর্ডিং */
 async function brief(){let tx='সুপ্রভাত! ',lat=23.81,lon=90.41,pl='ঢাকা';
  try{const pos=await new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(ok,no,{timeout:6000,maximumAge:36e5}):no());lat=pos.coords.latitude;lon=pos.coords.longitude;pl='আপনার এলাকা'}catch{}
@@ -1139,15 +1230,15 @@ $('#bki').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   ks.forEach(k=>{try{localStorage.setItem(k,j.d[k])}catch{}});toast('রিস্টোর হয়েছে, রিলোড হচ্ছে…');setTimeout(()=>location.reload(),900)}
  catch{toast('এটা সঠিক ব্যাকআপ ফাইল নয়')}};
 /* আপডেট পপআপ */
-const APP_VER='2026-11-30-p';
-const CHG=["🛠 রিফ্রেশ দিলে নিজের ফোনের গান হারানোর সমস্যার সংশোধন: নষ্ট সেভ আলাদা করে বাকিগুলো দেখায়","💾 নিজের ফোনের গান সেভ ঠিকভাবে হচ্ছে কিনা এখন যাচাই হয়; ব্যর্থ হলে কারণসহ জানায়","💬 মুড বাবল মেসেঞ্জারের মতো: ধরে সরানো, ৬ সেকেন্ডে চলে যাওয়া, নিচে ফেলে সরানো; “মুড বলুন” চাপলে আবার আসে","📱 “নিজের ফোন” চাপলে দুই অপশন: সেভ করা গান শুনুন / নতুন গান যোগ করুন","💬 মুড সাজেশন এখন মেসেঞ্জারের মতো সাইড বাবল: চাপুন বা ওপরে টানলে ফুল স্ক্রিন","📱 Android অ্যাপ সংস্করণে ফোনের সব গান অনুমতি দিয়ে নিজে থেকে দেখাবে","📱 নিজের ফোনের গান: একবারে যোগ, ফোল্ডার থেকে যোগ, স্থায়ী সেভের অনুরোধ; হোমের মুড বাটন এক লাইনে","🎙️ সুরানি: মুড বললে গান সাজানো, গানের গল্প/শিল্পীর তথ্য, ☀️ ডেইলি ব্রিফ। 🎛 EQ প্রিসেট ও ⏺ রেডিও রেকর্ডিং","🎬 সিনেমায় 📌 ওয়াচলিস্ট, ⭐ রেটিং/নোট, 💬 সাবটাইটেল (.srt/.vtt) আর 🧒 পিন-লক চাইল্ড মোড","📺 টিভিতে 🇮🇳 হিন্দি চ্যানেল, ❤️ ফেভারিট, 🕘 সম্প্রতি দেখা, PiP আর 🔍 চলছে কিনা পরীক্ষা","🌙 স্লিপ টাইমারে ধীরে ভলিউম কমে বন্ধ (৪৫ মি. যোগ), 🎚 ক্রসফেড, ফুল প্লেয়ারে 🎶 ভিজুয়ালাইজার","✨ অটো সারপ্রাইজ: দিনের সময় অনুযায়ী আপনি কোন শিল্পীর গান বেশি শোনেন তা শিখে হোমে নিজে থেকে সাজিয়ে দেয়","🎙️ হোমে “মুড বলুন”: মাইকে মুড বা ইচ্ছা বললে সেই অনুযায়ী গান সাজানো থাকবে, অ্যাপ খুললেই সারপ্রাইজ শেলফ","🏅 প্রগ্রেসে ব্যাজ (স্ট্রিক, শোনার সময়, গানের সংখ্যা) ও হোমে সময়ভিত্তিক মুড বাটন","💾 সেটিংসে ব্যাকআপ ও রিস্টোর: ফেভারিট, প্লেলিস্ট, হিস্ট্রি ও থিম এক ফাইলে","📂 ফেভারিট/প্লেলিস্টে “সব চালাও”, শাফল, প্লেলিস্টের নাম বদল ও গান উপর-নিচ করা","🎙️ সুরানি এখন অ্যাপ চালাতে পারে: “মাইটিভি চালু করো”, “রেডিও খোলো”, “ডার্ক মোড দাও”, “পরের গান”, “ভলিউম বাড়াও”, “৩০ মিনিট পর বন্ধ করো” ইত্যাদি","⚡ সুরানি আরও দ্রুত: গান চালাও বললে সরাসরি খোঁজে, দেরি হলে ১২ সেকেন্ডে বিকল্প পথ","🗣️ সুরানি এখন বারবার একই কথা বলে না; বলার সময় গান আপনাআপনি থেমে থাকে, কথা শেষে গান শুরু","⏹ কথা থামানোর আলাদা বাটন; থামালে আগের গান আবার চলবে","⏳ সুরানি কাজ করার সময়ও নতুন মেসেজ দেওয়া যায় — লাইনে থাকে, ⏳ চাপলে বাদ","📊 প্রোগ্রেস শেয়ার কার্ড নতুন প্রিমিয়াম ডিজাইনে","🎬 ভিডিও ✕ করে অডিও চালালে শুধু অডিও বাজবে; ফুল ভিউতে \"ভিডিওসহ দেখুন\" বাটন","👩 সুরানির নতুন আইকন, আর স্ট্যাটাসে সংক্ষিপ্ত 🟢 G / 🔴 L","✕ মিনি প্লেয়ারে ক্রস বাটন: চাপলে গান থামবে ও প্লেয়ার সরে যাবে","▶️ গানের নাম বললে সুরানি সরাসরি বাজাবে, \"yt\" লিখলেও বুঝবে","❌ ইউটিউব ভিডিওতে ক্রস দিলে এখন শব্দও বন্ধ হবে","💬 সুরানির চ্যাট এখন পুরো স্ক্রিন জুড়ে, নিচে ফাঁকা জায়গা নেই","🤖 সুরানির পাশে দেখা যাবে Gemini চলছে নাকি ছোট মডেল (🟢/🟡)","🛠️ এআই ওয়ার্কারে সমস্যা ধরার সুবিধা যোগ"];
+const APP_VER='2026-11-30-u';
+const CHG=["🎤 কারাওকে লিরিক্স (লাইনে চাপলে সেখানে যায়), ≡ ড্র্যাগ করে প্লেলিস্ট সাজানো, 🔗 প্লেলিস্ট শেয়ার, ফোনের গান শিল্পী/অ্যালবাম অনুযায়ী","🎯 স্কিপ ও বারবার শোনা ধরে সাজেশন, 🌦 আবহাওয়া অনুযায়ী সাজেশন; মেনুর “বন্ধ” এখন তালিকার ভেতরে","✨ সব গান/জনরা/লাইব্রেরি ও সব মেনু শিট প্রিমিয়াম ডিজাইনে, ইমোজি ছাড়া","📱 “নিজের ফোন” এখন প্রিমিয়াম ডিজাইনে, শুধু সেভ করা গান শোনা ও নতুন গান যোগের দুই অপশন","📻 আরও রেডিও, 📺 ভারত/স্পোর্টস টিভি, 🎬 সিরিয়াল ও ফুটবল হাইলাইটস; 💾 গান সেভে ক্যাশ ব্যাকআপ ও রিফ্রেশ টেস্ট","🛠 রিফ্রেশ দিলে নিজের ফোনের গান হারানোর সমস্যার সংশোধন: নষ্ট সেভ আলাদা করে বাকিগুলো দেখায়","💾 নিজের ফোনের গান সেভ ঠিকভাবে হচ্ছে কিনা এখন যাচাই হয়; ব্যর্থ হলে কারণসহ জানায়","💬 মুড বাবল মেসেঞ্জারের মতো: ধরে সরানো, ৬ সেকেন্ডে চলে যাওয়া, নিচে ফেলে সরানো; “মুড বলুন” চাপলে আবার আসে","📱 “নিজের ফোন” চাপলে দুই অপশন: সেভ করা গান শুনুন / নতুন গান যোগ করুন","💬 মুড সাজেশন এখন মেসেঞ্জারের মতো সাইড বাবল: চাপুন বা ওপরে টানলে ফুল স্ক্রিন","📱 Android অ্যাপ সংস্করণে ফোনের সব গান অনুমতি দিয়ে নিজে থেকে দেখাবে","📱 নিজের ফোনের গান: একবারে যোগ, ফোল্ডার থেকে যোগ, স্থায়ী সেভের অনুরোধ; হোমের মুড বাটন এক লাইনে","🎙️ সুরানি: মুড বললে গান সাজানো, গানের গল্প/শিল্পীর তথ্য, ☀️ ডেইলি ব্রিফ। 🎛 EQ প্রিসেট ও ⏺ রেডিও রেকর্ডিং","🎬 সিনেমায় 📌 ওয়াচলিস্ট, ⭐ রেটিং/নোট, 💬 সাবটাইটেল (.srt/.vtt) আর 🧒 পিন-লক চাইল্ড মোড","📺 টিভিতে 🇮🇳 হিন্দি চ্যানেল, ❤️ ফেভারিট, 🕘 সম্প্রতি দেখা, PiP আর 🔍 চলছে কিনা পরীক্ষা","🌙 স্লিপ টাইমারে ধীরে ভলিউম কমে বন্ধ (৪৫ মি. যোগ), 🎚 ক্রসফেড, ফুল প্লেয়ারে 🎶 ভিজুয়ালাইজার","✨ অটো সারপ্রাইজ: দিনের সময় অনুযায়ী আপনি কোন শিল্পীর গান বেশি শোনেন তা শিখে হোমে নিজে থেকে সাজিয়ে দেয়","🎙️ হোমে “মুড বলুন”: মাইকে মুড বা ইচ্ছা বললে সেই অনুযায়ী গান সাজানো থাকবে, অ্যাপ খুললেই সারপ্রাইজ শেলফ","🏅 প্রগ্রেসে ব্যাজ (স্ট্রিক, শোনার সময়, গানের সংখ্যা) ও হোমে সময়ভিত্তিক মুড বাটন","💾 সেটিংসে ব্যাকআপ ও রিস্টোর: ফেভারিট, প্লেলিস্ট, হিস্ট্রি ও থিম এক ফাইলে","📂 ফেভারিট/প্লেলিস্টে “সব চালাও”, শাফল, প্লেলিস্টের নাম বদল ও গান উপর-নিচ করা","🎙️ সুরানি এখন অ্যাপ চালাতে পারে: “মাইটিভি চালু করো”, “রেডিও খোলো”, “ডার্ক মোড দাও”, “পরের গান”, “ভলিউম বাড়াও”, “৩০ মিনিট পর বন্ধ করো” ইত্যাদি","⚡ সুরানি আরও দ্রুত: গান চালাও বললে সরাসরি খোঁজে, দেরি হলে ১২ সেকেন্ডে বিকল্প পথ","🗣️ সুরানি এখন বারবার একই কথা বলে না; বলার সময় গান আপনাআপনি থেমে থাকে, কথা শেষে গান শুরু","⏹ কথা থামানোর আলাদা বাটন; থামালে আগের গান আবার চলবে","⏳ সুরানি কাজ করার সময়ও নতুন মেসেজ দেওয়া যায় — লাইনে থাকে, ⏳ চাপলে বাদ","📊 প্রোগ্রেস শেয়ার কার্ড নতুন প্রিমিয়াম ডিজাইনে","🎬 ভিডিও ✕ করে অডিও চালালে শুধু অডিও বাজবে; ফুল ভিউতে \"ভিডিওসহ দেখুন\" বাটন","👩 সুরানির নতুন আইকন, আর স্ট্যাটাসে সংক্ষিপ্ত 🟢 G / 🔴 L","✕ মিনি প্লেয়ারে ক্রস বাটন: চাপলে গান থামবে ও প্লেয়ার সরে যাবে","▶️ গানের নাম বললে সুরানি সরাসরি বাজাবে, \"yt\" লিখলেও বুঝবে","❌ ইউটিউব ভিডিওতে ক্রস দিলে এখন শব্দও বন্ধ হবে","💬 সুরানির চ্যাট এখন পুরো স্ক্রিন জুড়ে, নিচে ফাঁকা জায়গা নেই","🤖 সুরানির পাশে দেখা যাবে Gemini চলছে নাকি ছোট মডেল (🟢/🟡)","🛠️ এআই ওয়ার্কারে সমস্যা ধরার সুবিধা যোগ"];
 function pop(title,lines,btn,fn,cancel){const o=document.createElement('div');o.className='upd';const c=document.createElement('div');const h=document.createElement('h3');h.textContent=title;c.append(h);lines.forEach(l=>{const p=document.createElement('p');p.textContent=l;c.append(p)});
  const r=document.createElement('div');r.className='row';r.style.cssText='margin-top:14px;gap:8px';const b=document.createElement('button');b.className='btn';b.textContent=btn;b.onclick=()=>{o.remove();fn&&fn()};r.append(b);
  if(cancel){const x=document.createElement('button');x.className='btn g';x.textContent='পরে';x.onclick=()=>o.remove();r.append(x)}c.append(r);o.append(c);document.body.append(o)}
 let updShown=0;
 async function chkUp(){if(updShown)return;try{const t=await(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/APP_VER='([^']+)'/)||[])[1];
  if(v&&v!==APP_VER){updShown=1;let c=[];try{c=JSON.parse(t.match(/CHG=(\[[^\n]*\]);/)[1])}catch{}pop('🎉 নতুন আপডেট এসেছে',c,'আপডেট করুন',doUp,1)}}catch{}}
-async function doUp(){npSave();try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());(await caches.keys()).forEach(k=>caches.delete(k))}catch{}location.reload()}
+async function doUp(){npSave();try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());(await caches.keys()).forEach(k=>k!=='sur-songs'&&caches.delete(k))}catch{}location.reload()}
 {const sv=L('ver','');if(sv&&sv!==APP_VER)setTimeout(()=>pop('✨ কী কী নতুন',CHG,'ঠিক আছে'),800);S('ver',APP_VER)}
 setTimeout(chkUp,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUp()});
 dbx('get').then(async r=>{if(NATIVE&&!(KID&&KID.on)&&await nativeLib(1))return;KID&&KID.on?load('বাংলা শিশুদের ছড়া ও কার্টুন গান'):r.length?loadLib():load('')});
