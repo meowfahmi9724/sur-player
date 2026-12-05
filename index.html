@@ -1150,13 +1150,14 @@ const fkey=k=>String(k).replace(/[\/#?\[\]\s]+/g,'_').slice(0,120),
 lkey=x=>fkey(x.id||x.title||x.n||''),
 grp=x=>String(x.series||String(x.title||x.n||'').replace(/[\s\-–:|]*(?:ep(?:isode)?\.?|পর্ব|e)\s*\d+.*$/i,'')).trim().toLowerCase(),
 lnum=x=>{const m=String(x.title||x.n||'').match(/(\d+)\D*$/);return m?+m[1]:0};
+function notice(t){const o=document.createElement('div');o.className='ntc';o.innerHTML='<div role="dialog" aria-modal="true" aria-label="নোটিশ"><i>🔔</i><h3>নোটিশ</h3><p></p><button type="button" class="btn">ঠিক আছে</button></div>';o.querySelector('p').textContent=t;o.querySelector('button').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};document.body.append(o)}
 (()=>{try{if(!(window.firebase&&window.FBC&&FBC.apiKey))return;firebase.initializeApp(FBC);const au=firebase.auth(),db=firebase.firestore();
  FB={db,inc:firebase.firestore.FieldValue.increment,ready:new Promise(r=>au.onAuthStateChanged(u=>u&&r(u)))};au.signInAnonymously().catch(()=>{});
  const fx=o=>{if(!o.link)return o;if((!o.type||o.type==='url')&&/^[a-z0-9][\w.\-]{2,}$/i.test(o.link)&&!/\.(mp4|m4v|webm|mkv|mov|m3u8)$/i.test(o.link)){o.type='ia';delete o.url}if(o.type)o[o.type]=o.link;return o};
  FB.items=()=>db.collection('items').get().then(q=>{FBI=q.docs.map(d=>fx({...d.data(),id:'f_'+d.id})).sort((a,b)=>(b.at||0)-(a.at||0));FB.err='';try{S('idb',FBI)}catch{}}).catch(e=>{FB.err=e.code||e.message});
  try{ADMD=L('cdb',{})||{};FBI=(L('idb',[])||[]).map(fx)}catch{}
  CP=Promise.race([Promise.all([db.collection('content').get().then(q=>{const m={};q.forEach(d=>{m[d.id]=d.data()});ADMD=m;try{S('cdb',m)}catch{}}),FB.items()]),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
- db.collection('config').doc('app').get().then(d=>{const a=d.data();if(a&&a.announce&&a.id!==L('annid',0)){S('annid',a.id);setTimeout(()=>alert('📢 '+a.announce),2500)}}).catch(()=>{})}catch{}})();
+ db.collection('config').doc('app').get().then(d=>{const a=d.data();if(a&&a.announce&&a.id!==L('annid',0)){S('annid',a.id);setTimeout(()=>notice(a.announce),2500)}}).catch(()=>{})}catch{}})();
 async function tel(p,b){if(!FB)return;try{const u=await FB.ready;if(p==='watch')FB.db.collection('watch').add({uid:u.uid,name:L('un',''),k:b.k,t:String(b.t||'').slice(0,120),at:Date.now()})}catch{}}
 function sendHit(o){if(!FB)return;const t=Date.now();if(!o&&t-L('hitt',0)<18e5)return;S('hitt',t);if(!L('first',0))S('first',t);let T=0,M=0,V=0;Object.values(st.d||{}).forEach(d=>{T+=d.s||0;M+=d.m||0;V+=d.v||0});
  FB.ready.then(u=>{const d={name:L('un',''),dist:L('ud',''),gen:L('ug',''),first:L('first',t),last:t,tot:T,mv:M,tv:V,ua:(navigator.userAgent||'').slice(0,160),scr:screen.width+'×'+screen.height,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),lang:navigator.language||''};if(o==='open')d.n=FB.inc(1);return FB.db.collection('users').doc(u.uid).set(d,{merge:true})}).catch(()=>{})}
@@ -1419,8 +1420,8 @@ $('#bki').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   ks.forEach(k=>{try{localStorage.setItem(k,j.d[k])}catch{}});toast('রিস্টোর হয়েছে, রিলোড হচ্ছে…');setTimeout(()=>location.reload(),900)}
  catch{toast('এটা সঠিক ব্যাকআপ ফাইল নয়')}};
 /* আপডেট পপআপ */
-const APP_VER='2026-12-06-q';
-const CHG=["▶ চালিয়ে যান অংশে এখন শুধু সর্বশেষ দেখা ভিডিও","🛠 সেটিংস ও সম্প্রতি পেজ পরিপাটি করা হয়েছে"];
+const APP_VER='2026-12-06-s';
+const CHG=["🔔 নোটিশ এখন সুন্দর পপ-আপে দেখাবে"];
 function pop(title,lines,btn,fn,cancel){const o=document.createElement('div');o.className='upd';const c=document.createElement('div');const h=document.createElement('h3');h.textContent=title;c.append(h);lines.forEach(l=>{const p=document.createElement('p');p.textContent=l;c.append(p)});
  const r=document.createElement('div');r.className='row';r.style.cssText='margin-top:14px;gap:8px';const b=document.createElement('button');b.className='btn';b.textContent=btn;b.onclick=()=>{o.remove();fn&&fn()};r.append(b);
  if(cancel){const x=document.createElement('button');x.className='btn g';x.textContent='পরে';x.onclick=()=>o.remove();r.append(x)}c.append(r);o.append(c);document.body.append(o)}
@@ -1629,6 +1630,11 @@ function premChips(sel){const c=$(sel);if(!c||c.classList.contains('pc'))return;
  c.classList.add('pc');if(c.children.length>5)c.classList.add('r2')}
 ['#tcat','#mch','#rch','#pch'].forEach(premChips);
 </script><style>
+.ntc{position:fixed;inset:0;z-index:80;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:24px;animation:ntf .2s}
+.ntc>div{width:100%;max-width:340px;max-height:80vh;overflow-y:auto;box-sizing:border-box;border-radius:26px;padding:22px 20px 18px;text-align:center;background:var(--bg);color:var(--tx);border:1px solid var(--ln);box-shadow:0 24px 60px rgba(0,0,0,.4);animation:ntp .28s cubic-bezier(.2,1.3,.4,1)}
+.ntc i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 10px;border-radius:50%;font-style:normal;font-size:26px;background:linear-gradient(135deg,#ffe3a3,#f2b84b)}
+.ntc h3{margin:0 0 8px;font-size:19px}.ntc p{margin:0 0 16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.ntc .btn{width:100%}
+@keyframes ntf{from{opacity:0}}@keyframes ntp{from{transform:scale(.85);opacity:0}}
 .pfc{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:2px 0 8px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,#f2b84b,#ec4899,#7c5cff) border-box;color:var(--tx);font:inherit;text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.22);cursor:pointer}.pfc[hidden]{display:none}
 .pfa{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:#1a1f33;background:linear-gradient(135deg,#ffe3a3,#f2b84b)}
 .pft{min-width:0;line-height:1.25}.pft b,.pft small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pft small{color:var(--mu);font-size:12px}.pfe{color:var(--ac);font-size:14px}
