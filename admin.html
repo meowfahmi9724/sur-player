@@ -1,0 +1,30 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>সুর প্লেয়ার · অ্যাডমিন</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#10131a;color:#eee;padding:14px}input,select,textarea,button{font:inherit;padding:10px;border-radius:10px;border:1px solid #334;background:#1a1f2b;color:#eee;width:100%;box-sizing:border-box;margin:4px 0}button{background:#3b82f6;border:0;cursor:pointer}button.g{background:#2a3142}.c{background:#1a1f2b;border-radius:14px;padding:12px;margin:10px 0}.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{background:#222a3a;border-radius:12px;padding:12px;text-align:center}.k b{display:block;font-size:26px}small{color:#9aa}.r{border-bottom:1px solid #2a3142;padding:8px 0;font-size:14px}h3{margin:0 0 6px}</style></head><body>
+<h2>🎛️ অ্যাডমিন প্যানেল</h2>
+<div id="lg" class="c"><input id="u" placeholder="Worker URL (https://...workers.dev)"><input id="p" type="password" placeholder="অ্যাডমিন পাসওয়ার্ড"><button id="go">লগইন</button><small id="er"></small></div>
+<div id="ap" hidden><button class="g" id="ins" hidden>📲 অ্যাপ ইন্সটল করুন</button><button class="g" id="rf">🔄 রিফ্রেশ</button><button class="g" id="lo">লগআউট</button>
+<div class="k" id="k"></div><div class="c"><h3>🔥 সবচেয়ে বেশি দেখা</h3><div id="top"></div></div><div class="c"><h3>🌍 দেশ অনুযায়ী ইউজার</h3><div id="cn"></div></div>
+<div class="c"><h3>💬 ফিডব্যাক ও অনুরোধ</h3><div id="fb"></div></div>
+<div class="c"><h3>📝 কনটেন্টের বিবরণ</h3><select id="ds"></select><textarea id="dt" rows="6" placeholder="বিবরণ লিখুন"></textarea><button id="dsv">সেভ করুন</button><small>ফাঁকা রেখে সেভ করলে বিবরণ মুছে যাবে।</small></div>
+<div class="c"><h3>👁 ওয়াচ হিস্ট্রি (সর্বশেষ ১০০)</h3><div id="wh"></div></div></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ft=t=>new Date(t).toLocaleString('bn-BD');
+let U=localStorage.admu||'',P=sessionStorage.admp||'',D={},dp;$('#u').value=U;
+const api=async(p,b)=>{const r=await fetch(U+p,{method:b?'POST':'GET',headers:{'x-admin':P,'content-type':'application/json'},body:b?JSON.stringify(b):undefined});if(r.status===401)throw 401;return r.json()};
+async function load(){try{const s=await api('/admin/stats');D=s.desc;$('#lg').hidden=true;$('#ap').hidden=false;
+ $('#k').innerHTML=[['মোট ইউজার',s.users],['২৪ ঘণ্টায় সক্রিয়',s.active24],['আজ নতুন',s.new24],['মোট অ্যাপ ওপেন',s.opens]].map(a=>`<div><b>${a[1]}</b><small>${a[0]}</small></div>`).join('');
+ $('#top').innerHTML=s.top.map(a=>`<div class="r">${esc(a[0])} <small>· ${a[1]} বার</small></div>`).join('')||'<small>কিছু নেই</small>';
+ $('#cn').innerHTML=Object.entries(s.countries).map(a=>`<span class="r">${esc(a[0])}: ${a[1]} &nbsp;</span>`).join('')||'<small>কিছু নেই</small>';
+ $('#fb').innerHTML=s.fbs.map(f=>`<div class="r"><small>${f.type==='fb'?'মতামত':'অনুরোধ'} · ${ft(f.at)} · ইউজার …${esc(String(f.id).slice(-5))}</small><br>${esc(f.text)}<br><button class="g" data-k="${esc(f.key)}">মুছুন</button></div>`).join('')||'<small>কিছু নেই</small>';
+ $('#wh').innerHTML=s.watches.map(w=>`<div class="r">${esc(w.t)}<br><small>ইউজার …${esc(String(w.id).slice(-5))} · ${ft(w.at)}</small></div>`).join('')||'<small>কিছু নেই</small>';
+ if(!$('#ds').options.length){try{const j=await(await fetch('catalog.json?'+Date.now())).json();(Array.isArray(j)?j:j.items||[]).forEach(x=>{const o=document.createElement('option');o.value=String(x.id||x.title||x.n||'');o.textContent=x.title||x.n;$('#ds').append(o)});$('#dt').value=D[$('#ds').value]||''}catch{}}
+}catch(e){$('#lg').hidden=false;$('#ap').hidden=true;$('#er').textContent=e===401?'পাসওয়ার্ড ভুল':'সংযোগ হয়নি, URL দেখুন'}}
+$('#go').onclick=()=>{U=$('#u').value.trim().replace(/\/$/,'');P=$('#p').value;localStorage.admu=U;sessionStorage.admp=P;load()};
+$('#rf').onclick=load;$('#lo').onclick=()=>{sessionStorage.removeItem('admp');location.reload()};
+$('#ds').onchange=()=>{$('#dt').value=D[$('#ds').value]||''};
+$('#dsv').onclick=async()=>{await api('/admin/desc',{key:$('#ds').value,text:$('#dt').value.trim()});D[$('#ds').value]=$('#dt').value.trim();alert('সেভ হয়েছে')};
+$('#fb').onclick=async e=>{const k=e.target.dataset.k;if(k&&confirm('মুছবেন?')){await api('/admin/fbdel',{key:k});load()}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#ins').hidden=false});$('#ins').onclick=()=>dp&&dp.prompt();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(U&&P)load();
+</script></body></html>
