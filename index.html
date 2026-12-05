@@ -420,7 +420,7 @@ main,section{max-width:100%;overflow-x:clip}
 <div id="ld" hidden><button id="ldx">← ফিরুন</button><div class="ldp"><img id="ldi" alt=""><button id="ldpl" aria-label="চালান">▶</button></div><div class="ldb"><h2 id="ldt"></h2><small id="lds"></small><button class="btn" id="ldgo" style="display:block;width:100%;margin:12px 0">▶ চালান</button><h3>বিস্তারিত</h3><p id="ldd"></p><h3 id="ldeh">আরও পর্ব</h3><div id="lde"></div></div></div>
 <section id="set"><div class="edwrap"><button id="edBtn">✍️ সম্পাদক</button></div>
  <div class="card" style="margin-top:0"><h3>📶 ডাটা সেভার</h3><div class="chips" id="dsw"><button data-v="0">বন্ধ</button><button data-v="1">চালু</button></div><small>চালু থাকলে টিভি ও সিনেমা কম কোয়ালিটিতে চলে, ডাটা কম খরচ হয়। YouTube নিজের ইচ্ছামতো কোয়ালিটি ঠিক করে, আমরা সবচেয়ে কম চাই।</small></div>
- <div class="card" style="margin-top:0"><h3>মোড</h3><div class="chips" id="tmode"><button data-m="auto">অটো</button><button data-m="light">লাইট</button><button data-m="dark">ডার্ক</button></div></div>
+ <div class="card"><h3>মোড</h3><div class="chips" id="tmode"><button data-m="auto">অটো</button><button data-m="light">লাইট</button><button data-m="dark">ডার্ক</button></div></div>
  <div class="card"><h3>👤 আপনার প্রোফাইল</h3><div id="pfs"></div></div>
 <div class="card"><h3>💬 ফিডব্যাক / অ্যাডমিনকে অনুরোধ</h3><select id="fbt" style="width:100%"><option value="req">কনটেন্ট চাই (সিনেমা/সিরিজ)</option><option value="fb">মতামত / সমস্যা</option></select><textarea id="fbx" rows="3" maxlength="1000" placeholder="কোন কনটেন্ট চান বা কী ঠিক করতে হবে লিখুন" style="width:100%;margin-top:8px"></textarea><div class="row" style="margin-top:6px"><button class="btn" id="fbs">পাঠান</button></div></div>
 <div class="card"><h3>সাজেস্টেড থিম</h3><div class="sw" id="tsw"></div></div>
@@ -1124,7 +1124,7 @@ async function ourGo(){const g=$('#mg'),mm=$('#mmsg');g.innerHTML='';$('#mres').
    b.querySelector('span').textContent=x.title||x.n||'নামহীন';
    b.querySelector('small').textContent=x.series||'';
    const kk={v,d,t,im,u,ia,e};LDA.push([x,kk]);b.onclick=()=>ldOpen(x,kk);g.append(b)});
-  mm.textContent=!FB?'অ্যাডমিন সংযোগ চালু হয়নি (firebase)':FB.err?'অ্যাডমিনের কনটেন্ট আনা যায়নি: '+FB.err:'অ্যাডমিন থেকে যোগ করা: '+FBI.length+'টি'+(n?'':' · এখনো কিছু যোগ করা হয়নি।')}
+  mm.textContent=n?'':'এখনো কিছু যোগ করা হয়নি।'}
  catch{mm.textContent='সংগ্রহ লোড করা গেল না। catalog.json ফাইলটা আছে কিনা দেখুন।'}}
 function ourFrame(x,k,nm){const u=k.d?'https://drive.google.com/file/d/'+k.d+'/preview':k.e?k.e:k.t&&x.embed===true?'https://t.me/'+k.t.c+'/'+k.t.p+'?embed=1&mode=tme':'';
  if(!u){window.open(x.tg,'_blank');toast('Telegram-এ খুলছে');return}
@@ -1186,8 +1186,8 @@ mvv.ontimeupdate=()=>{if(!mvCur||!mvv.duration)return;const k=Math.floor(mvv.cur
 mvv.onended=()=>{if(mvCur){delete MH[mvCur.id];S('wh',MH);mvHist()}};
 mvv.onplay=pauseOthers;function pauseOthers(){a.pause();ytp&&ytp.pauseVideo&&ytp.pauseVideo();v.pause();tvv.pause()}
 a.addEventListener('play',()=>mvv.pause());tvv.addEventListener('play',()=>mvv.pause());
-function mvHist(){const e=$('#mh'),r=Object.entries(MH).sort((x,y)=>y[1].ts-x[1].ts).slice(0,8);e.innerHTML='';if(!r.length)return;const h=document.createElement('b');h.textContent='▶ চালিয়ে যান';h.style.cssText='display:block;margin:10px 4px 2px';e.append(h);
- r.forEach(([id,x])=>{const b=document.createElement('button');b.className='mhi';const m=Math.floor(x.t/60),pc=Math.min(100,Math.round(x.t/x.d*100));b.innerHTML='<span></span><small></small><i></i>';b.firstChild.textContent=x.n;b.children[1].textContent=' · '+bn(m)+' মিনিট পর্যন্ত দেখা ('+bn(pc)+'%)';b.lastChild.style.width=pc+'%';b.onclick=()=>mvOpen(id,x.n);e.append(b)})}
+function mvHist(){const e=$('#mh'),r=Object.entries(MH).sort((x,y)=>y[1].ts-x[1].ts).slice(0,1);e.innerHTML='';if(!r.length)return;const h=document.createElement('b');h.textContent='▶ চালিয়ে যান';h.style.cssText='display:block;margin:10px 4px 2px';e.append(h);
+ r.forEach(([id,x])=>{const b=document.createElement('button');b.className='mhi';const m=Math.floor(x.t/60),pc=Math.min(100,Math.round(x.t/x.d*100));b.innerHTML='<span></span><small></small><i></i>';b.firstChild.textContent=x.n;b.children[1].textContent=' · '+bn(m)+' মিনিট পর্যন্ত দেখা ('+bn(pc)+'%)';b.lastChild.style.width=pc+'%';b.onclick=()=>id[0]==='u'&&/^uhttps?:/.test(id)?ourDirect(x.n,id.slice(1),null):mvOpen(id,x.n);e.append(b)})}
 
 (function(){const V=mvv,box=$('#plBox'),ctl=$('#plCtl'),seek=$('#plSeek'),pp=$('#plPP'),hint=$('#plHint'),buf=$('#plBuf'),g=$('#plGest');
  let drag=false,hideT=0,hintT=0,BR=1,pend=null,lt=0,sx=0,sy=0,mode='',sv=1,sb=1,st=0,moved=false;
@@ -1419,8 +1419,8 @@ $('#bki').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   ks.forEach(k=>{try{localStorage.setItem(k,j.d[k])}catch{}});toast('রিস্টোর হয়েছে, রিলোড হচ্ছে…');setTimeout(()=>location.reload(),900)}
  catch{toast('এটা সঠিক ব্যাকআপ ফাইল নয়')}};
 /* আপডেট পপআপ */
-const APP_VER='2026-12-06-p';
-const CHG=["👤 নাম, জেলা ও লিঙ্গ দিয়ে নিজের প্রোফাইল সাজান","⚡ সিনেমা/সিরিজ এখন ছোট ফাইল দিয়ে দ্রুত শুরু হবে"];
+const APP_VER='2026-12-06-q';
+const CHG=["▶ চালিয়ে যান অংশে এখন শুধু সর্বশেষ দেখা ভিডিও","🛠 সেটিংস ও সম্প্রতি পেজ পরিপাটি করা হয়েছে"];
 function pop(title,lines,btn,fn,cancel){const o=document.createElement('div');o.className='upd';const c=document.createElement('div');const h=document.createElement('h3');h.textContent=title;c.append(h);lines.forEach(l=>{const p=document.createElement('p');p.textContent=l;c.append(p)});
  const r=document.createElement('div');r.className='row';r.style.cssText='margin-top:14px;gap:8px';const b=document.createElement('button');b.className='btn';b.textContent=btn;b.onclick=()=>{o.remove();fn&&fn()};r.append(b);
  if(cancel){const x=document.createElement('button');x.className='btn g';x.textContent='পরে';x.onclick=()=>o.remove();r.append(x)}c.append(r);o.append(c);document.body.append(o)}
