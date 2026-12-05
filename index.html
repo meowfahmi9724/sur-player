@@ -1108,7 +1108,7 @@ async function mvSearch(q){$('#mres').innerHTML='';const g=$('#mg');g.innerHTML=
   d.forEach(x=>{const b=document.createElement('button');b.className='tvc';b.innerHTML='<img alt="" style="width:100%;height:110px;object-fit:cover"><span></span>';b.querySelector('img').src='https://archive.org/services/img/'+x.identifier;b.lastChild.textContent=(x.title||x.identifier)+(x.year?' ('+x.year+')':'');b.onclick=()=>mvOpen(x.identifier,x.title||x.identifier);g.append(b)})}
  catch{$('#mmsg').textContent='মুভির তালিকা আনা গেল না। ইন্টারনেট দেখুন।'}}
 async function ourGo(){const g=$('#mg'),mm=$('#mmsg');g.innerHTML='';$('#mres').innerHTML='';mm.textContent='লোড হচ্ছে…';
- try{await CP;let j=[];try{const r=await fetch('catalog.json?'+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch{}const it=FBI.concat((Array.isArray(j)?j:j.items)||[]);
+ try{await CP;if(FB)await Promise.race([FB.items(),new Promise(r=>setTimeout(r,12000))]);let j=[];try{const r=await fetch('catalog.json?'+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json()}catch{}const it=FBI.concat((Array.isArray(j)?j:j.items)||[]);
   const yid=u=>{u=String(u||'');const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:''},
   did=u=>{u=String(u||'');const m=u.match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);return m?(m[1]||m[2]):/^[\w-]{20,}$/.test(u)?u:''},
   emb=u=>{if(typeof u!=='string'||!u)return '';let m=u.match(/dailymotion\.com\/(?:video|embed\/video)\/([\w]+)/);if(m)return 'https://www.dailymotion.com/embed/video/'+m[1];m=u.match(/(?:^|\/\/)(?:www\.)?vimeo\.com\/(\d+)/);if(m)return 'https://player.vimeo.com/video/'+m[1];return u},
@@ -1123,7 +1123,7 @@ async function ourGo(){const g=$('#mg'),mm=$('#mmsg');g.innerHTML='';$('#mres').
    b.querySelector('span').textContent=x.title||x.n||'নামহীন';
    b.querySelector('small').textContent=x.series||'';
    const kk={v,d,t,im,u,ia,e};LDA.push([x,kk]);b.onclick=()=>ldOpen(x,kk);g.append(b)});
-  mm.textContent=n?'':'এখনো কিছু যোগ করা হয়নি।'}
+  mm.textContent=!FB?'অ্যাডমিন সংযোগ চালু হয়নি (firebase)':FB.err?'অ্যাডমিনের কনটেন্ট আনা যায়নি: '+FB.err:'অ্যাডমিন থেকে যোগ করা: '+FBI.length+'টি'+(n?'':' · এখনো কিছু যোগ করা হয়নি।')}
  catch{mm.textContent='সংগ্রহ লোড করা গেল না। catalog.json ফাইলটা আছে কিনা দেখুন।'}}
 function ourFrame(x,k,nm){const u=k.d?'https://drive.google.com/file/d/'+k.d+'/preview':k.e?k.e:k.t&&x.embed===true?'https://t.me/'+k.t.c+'/'+k.t.p+'?embed=1&mode=tme':'';
  if(!u){window.open(x.tg,'_blank');toast('Telegram-এ খুলছে');return}
@@ -1151,8 +1151,10 @@ grp=x=>String(x.series||String(x.title||x.n||'').replace(/[\s\-–:|]*(?:ep(?:is
 lnum=x=>{const m=String(x.title||x.n||'').match(/(\d+)\D*$/);return m?+m[1]:0};
 (()=>{try{if(!(window.firebase&&window.FBC&&FBC.apiKey))return;firebase.initializeApp(FBC);const au=firebase.auth(),db=firebase.firestore();
  FB={db,inc:firebase.firestore.FieldValue.increment,ready:new Promise(r=>au.onAuthStateChanged(u=>u&&r(u)))};au.signInAnonymously().catch(()=>{});
- try{ADMD=L('cdb',{})||{};FBI=L('idb',[])||[]}catch{}
- CP=Promise.race([Promise.all([db.collection('content').get().then(q=>{const m={};q.forEach(d=>{m[d.id]=d.data()});ADMD=m;try{S('cdb',m)}catch{}}),db.collection('items').get().then(q=>{FBI=q.docs.map(d=>({...d.data(),id:'f_'+d.id})).sort((a,b)=>(b.at||0)-(a.at||0)).map(o=>{if(o.type&&o.link)o[o.type]=o.link;return o});try{S('idb',FBI)}catch{}})]),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
+ const fx=o=>{if(!o.link)return o;if((!o.type||o.type==='url')&&/^[a-z0-9][\w.\-]{2,}$/i.test(o.link)&&!/\.(mp4|m4v|webm|mkv|mov|m3u8)$/i.test(o.link)){o.type='ia';delete o.url}if(o.type)o[o.type]=o.link;return o};
+ FB.items=()=>db.collection('items').get().then(q=>{FBI=q.docs.map(d=>fx({...d.data(),id:'f_'+d.id})).sort((a,b)=>(b.at||0)-(a.at||0));FB.err='';try{S('idb',FBI)}catch{}}).catch(e=>{FB.err=e.code||e.message});
+ try{ADMD=L('cdb',{})||{};FBI=(L('idb',[])||[]).map(fx)}catch{}
+ CP=Promise.race([Promise.all([db.collection('content').get().then(q=>{const m={};q.forEach(d=>{m[d.id]=d.data()});ADMD=m;try{S('cdb',m)}catch{}}),FB.items()]),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
  db.collection('config').doc('app').get().then(d=>{const a=d.data();if(a&&a.announce&&a.id!==L('annid',0)){S('annid',a.id);setTimeout(()=>alert('📢 '+a.announce),2500)}}).catch(()=>{})}catch{}})();
 async function tel(p,b){if(!FB)return;try{const u=await FB.ready;if(p==='watch')FB.db.collection('watch').add({uid:u.uid,name:L('un',''),k:b.k,t:String(b.t||'').slice(0,120),at:Date.now()})}catch{}}
 function sendHit(o){if(!FB)return;const t=Date.now();if(!o&&t-L('hitt',0)<18e5)return;S('hitt',t);if(!L('first',0))S('first',t);let T=0,M=0,V=0;Object.values(st.d||{}).forEach(d=>{T+=d.s||0;M+=d.m||0;V+=d.v||0});
