@@ -363,6 +363,7 @@ main,section{max-width:100%;overflow-x:clip}
 
 <main>
 <section id="home" class="on">
+ <button id="pfc" class="pfc" hidden><span class="pfa"></span><span class="pft"><b></b><small></small></span><span class="pfe">✎</span></button>
  <h2 class="hero">আজ কী শুনবেন?</h2>
 <button class="tile" id="fesb" hidden style="width:100%;margin:0 0 10px"></button><div class="chips" id="mood" style="margin:0 0 10px"></div>
 <div id="sur"></div>
@@ -420,7 +421,7 @@ main,section{max-width:100%;overflow-x:clip}
 <section id="set"><div class="edwrap"><button id="edBtn">✍️ সম্পাদক</button></div>
  <div class="card" style="margin-top:0"><h3>📶 ডাটা সেভার</h3><div class="chips" id="dsw"><button data-v="0">বন্ধ</button><button data-v="1">চালু</button></div><small>চালু থাকলে টিভি ও সিনেমা কম কোয়ালিটিতে চলে, ডাটা কম খরচ হয়। YouTube নিজের ইচ্ছামতো কোয়ালিটি ঠিক করে, আমরা সবচেয়ে কম চাই।</small></div>
  <div class="card" style="margin-top:0"><h3>মোড</h3><div class="chips" id="tmode"><button data-m="auto">অটো</button><button data-m="light">লাইট</button><button data-m="dark">ডার্ক</button></div></div>
- <div class="card"><h3>👤 আপনার নাম</h3><input id="unm" maxlength="30" placeholder="যেমন: ইশতিয়াক" style="width:100%"><div class="row" style="margin-top:6px"><button class="btn" id="uns">সেভ করুন</button></div><small>সুরানি আপনাকে এই নামেই ডাকবে।</small></div>
+ <div class="card"><h3>👤 আপনার প্রোফাইল</h3><div id="pfs"></div></div>
 <div class="card"><h3>💬 ফিডব্যাক / অ্যাডমিনকে অনুরোধ</h3><select id="fbt" style="width:100%"><option value="req">কনটেন্ট চাই (সিনেমা/সিরিজ)</option><option value="fb">মতামত / সমস্যা</option></select><textarea id="fbx" rows="3" maxlength="1000" placeholder="কোন কনটেন্ট চান বা কী ঠিক করতে হবে লিখুন" style="width:100%;margin-top:8px"></textarea><div class="row" style="margin-top:6px"><button class="btn" id="fbs">পাঠান</button></div></div>
 <div class="card"><h3>সাজেস্টেড থিম</h3><div class="sw" id="tsw"></div></div>
  <div class="card"><h3>নিজের ছবি থিম</h3><div class="row" style="margin-top:6px"><label class="btn g">গ্যালারি থেকে<input id="tf" type="file" accept="image/*" hidden></label><button class="btn g" id="tx">মুছুন</button></div>
@@ -1158,8 +1159,8 @@ lnum=x=>{const m=String(x.title||x.n||'').match(/(\d+)\D*$/);return m?+m[1]:0};
  db.collection('config').doc('app').get().then(d=>{const a=d.data();if(a&&a.announce&&a.id!==L('annid',0)){S('annid',a.id);setTimeout(()=>alert('📢 '+a.announce),2500)}}).catch(()=>{})}catch{}})();
 async function tel(p,b){if(!FB)return;try{const u=await FB.ready;if(p==='watch')FB.db.collection('watch').add({uid:u.uid,name:L('un',''),k:b.k,t:String(b.t||'').slice(0,120),at:Date.now()})}catch{}}
 function sendHit(o){if(!FB)return;const t=Date.now();if(!o&&t-L('hitt',0)<18e5)return;S('hitt',t);if(!L('first',0))S('first',t);let T=0,M=0,V=0;Object.values(st.d||{}).forEach(d=>{T+=d.s||0;M+=d.m||0;V+=d.v||0});
- FB.ready.then(u=>{const d={name:L('un',''),first:L('first',t),last:t,tot:T,mv:M,tv:V,ua:(navigator.userAgent||'').slice(0,160),scr:screen.width+'×'+screen.height,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),lang:navigator.language||''};if(o==='open')d.n=FB.inc(1);return FB.db.collection('users').doc(u.uid).set(d,{merge:true})}).catch(()=>{})}
-function ldOpen(x,k){const nm=x.title||x.n||'ভিডিও',$l=$('#ld');$('#ldi').src=k.im;$('#ldt').textContent=nm;$('#lds').textContent=x.series||'';
+ FB.ready.then(u=>{const d={name:L('un',''),dist:L('ud',''),gen:L('ug',''),first:L('first',t),last:t,tot:T,mv:M,tv:V,ua:(navigator.userAgent||'').slice(0,160),scr:screen.width+'×'+screen.height,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),lang:navigator.language||''};if(o==='open')d.n=FB.inc(1);return FB.db.collection('users').doc(u.uid).set(d,{merge:true})}).catch(()=>{})}
+function ldOpen(x,k){if(k.ia)arcMeta(k.ia).catch(()=>{});const nm=x.title||x.n||'ভিডিও',$l=$('#ld');$('#ldi').src=k.im;$('#ldt').textContent=nm;$('#lds').textContent=x.series||'';
  $('#ldd').textContent=(ADMD[lkey(x)]||{}).desc||x.desc||'বিস্তারিত শীঘ্রই যোগ হবে।';
  const g=grp(x),eps=LDA.filter(([y])=>y!==x&&grp(y)===g).sort((a,b)=>lnum(a[0])-lnum(b[0])),E=$('#lde');E.innerHTML='';$('#ldeh').hidden=!eps.length;
  eps.forEach(([y,kk])=>{const b=document.createElement('button');b.className='btn g mini';b.textContent=y.title||y.n;b.onclick=()=>ldOpen(y,kk);E.append(b)});
@@ -1167,16 +1168,17 @@ function ldOpen(x,k){const nm=x.title||x.n||'ভিডিও',$l=$('#ld');$('#ld
 $('#ldx').onclick=()=>{$('#ld').hidden=true};
 $('#fbs').onclick=async()=>{const t=$('#fbx').value.trim();if(!t)return toast('কিছু লিখুন');if(!FB)return toast('অ্যাডমিন সংযোগ এখনো চালু হয়নি');
  try{const u=await FB.ready;await FB.db.collection('feedback').add({uid:u.uid,name:L('un',''),type:$('#fbt').value,text:t.slice(0,1000),at:Date.now(),done:false});$('#fbx').value='';toast('পাঠানো হয়েছে, ধন্যবাদ!')}catch{toast('পাঠানো যায়নি, পরে চেষ্টা করুন')}};
-$('#unm').value=L('un','');$('#uns').onclick=()=>{const n=$('#unm').value.trim().slice(0,30);S('un',n);toast(n?'নাম সেভ হয়েছে':'নাম মুছে গেছে');sendHit(true)};
+
 setTimeout(()=>sendHit('open'),3000);document.addEventListener('visibilitychange',()=>{if(document.hidden)sendHit()});
 function mvGo(k){$('#mg').innerHTML='';if(k==='our'){$('#mres').innerHTML='';ourGo();return}if(k==='wl'){wlShow();return}if(k==='arc'){$('#mres').innerHTML='';mvSearch(AQ.classic);return}mvYt(MQ[k])}
+const AM={},arcMeta=id=>AM[id]||(AM[id]=fetch('https://archive.org/metadata/'+id).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete AM[id];throw e}));
 async function mvOpen(id,title){pauseAll();$('#mvf').hidden=true;$('#mvf').src='about:blank';$('#plBox').style.display='';$('#mvw').hidden=false;$('#mvn').textContent=title;$('#mvd').textContent='লোড হচ্ছে…';$('#mvw').scrollIntoView({behavior:'smooth'});
- try{const m=await(await fetch('https://archive.org/metadata/'+id)).json(),f=(m.files||[]).filter(x=>/\.(mp4|m4v)$/i.test(x.name)&&+x.size>5e6).sort((x,y)=>x.size-y.size);
+ try{const m=await arcMeta(id),f=(m.files||[]).filter(x=>/\.(mp4|m4v)$/i.test(x.name)&&+x.size>5e6).sort((x,y)=>x.size-y.size);
   if(!f.length){$('#mvd').innerHTML='';const l=document.createElement('a');l.href='https://archive.org/details/'+id;l.target='_blank';l.textContent='এই মুভি এখানে চলবে না, Archive-এ খুলুন ↗';$('#mvd').append(l);return}
   mvCur={id,n:title};$('#mvd').innerHTML='';
-  f.slice(-4).forEach((x,k,arr)=>{const mb=Math.round(x.size/1e6),url='https://archive.org/download/'+id+'/'+encodeURIComponent(x.name);
+  (f.length>4?[f[0],...f.slice(-3)]:f).forEach((x,k,arr)=>{const mb=Math.round(x.size/1e6),url='https://archive.org/download/'+id+'/'+encodeURIComponent(x.name);
    const b=document.createElement('button');b.className='btn g mini';b.textContent='▶ '+(k===0&&arr.length>1?'ছোট':k===arr.length-1&&arr.length>1?'বড় (ভালো কোয়ালিটি)':'মাঝারি')+' · '+mb+'MB';b.onclick=()=>mvPlay(url);$('#mvd').append(b);
-   const d=document.createElement('a');d.className='btn g mini';d.href=url;d.target='_blank';d.setAttribute('download','');d.textContent='⬇ '+mb+'MB';$('#mvd').append(d);if(k===(DS?0:Math.min(1,arr.length-1)))b.click()})}
+   const d=document.createElement('a');d.className='btn g mini';d.href=url;d.target='_blank';d.setAttribute('download','');d.textContent='⬇ '+mb+'MB';$('#mvd').append(d);if(k===0)b.click()})}
  catch{$('#mvd').textContent='মুভি লোড করা গেল না।'}}
 function mvPlay(u){const h=MH[mvCur.id];mvv.src=u;mvv.onloadedmetadata=()=>{if(h&&h.t>10&&h.t<mvv.duration-30){mvv.currentTime=h.t;toast('যেখানে ছেড়েছিলেন সেখান থেকে চলছে')}};mvv.play().catch(()=>{})}
 function pauseAll(){a.pause();ytp&&ytp.pauseVideo&&ytp.pauseVideo();v.pause();tvv.pause()}
@@ -1417,8 +1419,8 @@ $('#bki').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   ks.forEach(k=>{try{localStorage.setItem(k,j.d[k])}catch{}});toast('রিস্টোর হয়েছে, রিলোড হচ্ছে…');setTimeout(()=>location.reload(),900)}
  catch{toast('এটা সঠিক ব্যাকআপ ফাইল নয়')}};
 /* আপডেট পপআপ */
-const APP_VER='2026-12-06-r';
-const CHG=["🎬 অ্যাডমিন প্যানেল থেকে যোগ করা নতুন সিনেমা/সিরিজ সম্প্রতিতে সরাসরি দেখা যাবে"];
+const APP_VER='2026-12-06-p';
+const CHG=["👤 নাম, জেলা ও লিঙ্গ দিয়ে নিজের প্রোফাইল সাজান","⚡ সিনেমা/সিরিজ এখন ছোট ফাইল দিয়ে দ্রুত শুরু হবে"];
 function pop(title,lines,btn,fn,cancel){const o=document.createElement('div');o.className='upd';const c=document.createElement('div');const h=document.createElement('h3');h.textContent=title;c.append(h);lines.forEach(l=>{const p=document.createElement('p');p.textContent=l;c.append(p)});
  const r=document.createElement('div');r.className='row';r.style.cssText='margin-top:14px;gap:8px';const b=document.createElement('button');b.className='btn';b.textContent=btn;b.onclick=()=>{o.remove();fn&&fn()};r.append(b);
  if(cancel){const x=document.createElement('button');x.className='btn g';x.textContent='পরে';x.onclick=()=>o.remove();r.append(x)}c.append(r);o.append(c);document.body.append(o)}
@@ -1626,4 +1628,33 @@ function premChips(sel){const c=$(sel);if(!c||c.classList.contains('pc'))return;
  [...c.children].forEach(b=>{if(b.tagName!=='BUTTON'||b.querySelector('.pci'))return;const t=b.textContent.trim(),m=t.match(re),i=document.createElement('span');i.className='pci';i.textContent=m?m[1]:'✦';const l=document.createElement('span');l.textContent=m?t.slice(m[0].length):t;b.textContent='';b.append(i,l)});
  c.classList.add('pc');if(c.children.length>5)c.classList.add('r2')}
 ['#tcat','#mch','#rch','#pch'].forEach(premChips);
-</script></body></html>
+</script><style>
+.pfc{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:2px 0 8px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,#f2b84b,#ec4899,#7c5cff) border-box;color:var(--tx);font:inherit;text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.22);cursor:pointer}.pfc[hidden]{display:none}
+.pfa{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:#1a1f33;background:linear-gradient(135deg,#ffe3a3,#f2b84b)}
+.pft{min-width:0;line-height:1.25}.pft b,.pft small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pft small{color:var(--mu);font-size:12px}.pfe{color:var(--ac);font-size:14px}
+.pff input,.pff select{width:100%;box-sizing:border-box;font:inherit;color:var(--tx);background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:11px 12px;margin:5px 0}.pff select option,.pff select optgroup{background:#1a2240;color:#fff}.pff [hidden]{display:none}
+.pfg{display:flex;gap:8px;margin:5px 0}.pfg button{flex:1;font:inherit;color:var(--tx);background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:10px}.pfg button.on{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
+#pfp{z-index:70}#pfp>div{max-height:92vh;overflow-y:auto;box-sizing:border-box}
+</style>
+<script>
+/* প্রোফাইল: নাম, জেলা, লিঙ্গ */
+const DIST={'ঢাকা বিভাগ':'ঢাকা,ফরিদপুর,গাজীপুর,গোপালগঞ্জ,কিশোরগঞ্জ,মাদারীপুর,মানিকগঞ্জ,মুন্সিগঞ্জ,নারায়ণগঞ্জ,নরসিংদী,রাজবাড়ী,শরীয়তপুর,টাঙ্গাইল','চট্টগ্রাম বিভাগ':'বান্দরবান,ব্রাহ্মণবাড়িয়া,চাঁদপুর,চট্টগ্রাম,কুমিল্লা,কক্সবাজার,ফেনী,খাগড়াছড়ি,লক্ষ্মীপুর,নোয়াখালী,রাঙ্গামাটি','রাজশাহী বিভাগ':'বগুড়া,জয়পুরহাট,নওগাঁ,নাটোর,চাঁপাইনবাবগঞ্জ,পাবনা,রাজশাহী,সিরাজগঞ্জ','খুলনা বিভাগ':'বাগেরহাট,চুয়াডাঙ্গা,যশোর,ঝিনাইদহ,খুলনা,কুষ্টিয়া,মাগুরা,মেহেরপুর,নড়াইল,সাতক্ষীরা','বরিশাল বিভাগ':'বরগুনা,বরিশাল,ভোলা,ঝালকাঠি,পটুয়াখালী,পিরোজপুর','সিলেট বিভাগ':'হবিগঞ্জ,মৌলভীবাজার,সুনামগঞ্জ,সিলেট','রংপুর বিভাগ':'দিনাজপুর,গাইবান্ধা,কুড়িগ্রাম,লালমনিরহাট,নীলফামারী,পঞ্চগড়,রংপুর,ঠাকুরগাঁও','ময়মনসিংহ বিভাগ':'জামালপুর,ময়মনসিংহ,নেত্রকোনা,শেরপুর'};
+const pfDone=()=>!!(L('un','')&&L('ud','')&&L('ug',''));
+function pfForm(box,done){const f=document.createElement('div');f.className='pff';
+ f.innerHTML='<input class="pfn" maxlength="30" placeholder="আপনার নাম"><select class="pfd" aria-label="জেলা"><option value="">জেলা বাছুন</option>'+Object.entries(DIST).map(([k,v])=>'<optgroup label="'+k+'">'+v.split(',').map(d=>'<option>'+d+'</option>').join('')+'</optgroup>').join('')+'<option value="*">✍️ নিজে লিখুন</option></select><input class="pfm" maxlength="30" placeholder="জেলা বা এলাকার নাম লিখুন" hidden><div class="pfg"><button type="button" data-g="m">👨 পুরুষ</button><button type="button" data-g="f">👩 নারী</button></div><button type="button" class="btn pfsv" style="width:100%;margin-top:6px">সেভ করুন</button>';
+ const q=c=>f.querySelector(c),n=q('.pfn'),d=q('.pfd'),m=q('.pfm');let g=L('ug','');
+ const mark=()=>f.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));
+ f.fill=()=>{n.value=L('un','');const v=L('ud',''),known=[...d.options].some(o=>o.value===v&&v!=='*');d.value=!v?'':known?v:'*';m.value=v&&!known?v:'';m.hidden=d.value!=='*';g=L('ug','');mark()};f.fill();
+ d.onchange=()=>{m.hidden=d.value!=='*';if(!m.hidden)m.focus()};
+ f.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;mark()});
+ q('.pfsv').onclick=()=>{const nm=n.value.trim().slice(0,30),ds=(d.value==='*'?m.value.trim():d.value).slice(0,30);
+  if(!nm)return toast('নাম লিখুন');if(!ds)return toast('জেলা বাছুন বা লিখুন');if(!g)return toast('পুরুষ বা নারী বাছুন');
+  S('un',nm);S('ud',ds);S('ug',g);pfShow();sendHit(true);toast('প্রোফাইল সেভ হয়েছে ✓');done&&done()};
+ box.append(f);return f}
+const pfSet=pfForm($('#pfs'));
+function pfShow(){const c=$('#pfc'),n=L('un','');c.hidden=!n;if(n){c.querySelector('.pfa').textContent=Array.from(n)[0];c.querySelector('b').textContent=n;c.querySelector('small').textContent=[L('ud','')&&'📍 '+L('ud',''),{m:'👨 পুরুষ',f:'👩 নারী'}[L('ug','')]].filter(Boolean).join(' · ')}pfSet.fill()}
+$('#pfc').onclick=()=>show('set');pfShow();
+if(!pfDone())setTimeout(()=>{if(pfDone())return;const o=document.createElement('div');o.className='upd';o.id='pfp';const c=document.createElement('div');c.innerHTML='<h3>👋 আপনার পরিচয় দিন</h3><p>নাম, জেলা আর লিঙ্গ একবার সেভ করলেই হবে। অ্যাপের অ্যাডমিন এগুলো দেখতে পাবেন।</p>';
+ pfForm(c,()=>o.remove());const x=document.createElement('button');x.type='button';x.className='btn g';x.style.cssText='width:100%;margin-top:8px';x.textContent='পরে';x.onclick=()=>o.remove();c.append(x);o.append(c);document.body.append(o)},1200);
+</script>
+</body></html>
