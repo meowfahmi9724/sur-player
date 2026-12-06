@@ -109,6 +109,10 @@ avgV=m=>m.tm&&m.v?m.sec/m.v:0,
 pctV=m=>m.dur&&avgV(m)?Math.min(100,Math.round(avgV(m)/m.dur*100)):0;
 const RG=[[7,'৭ দিন'],[30,'৩০ দিন'],[0,'সব']],SR=[['v','👁 ভিউ'],['w','⏱ ওয়াচটাইম'],['u','👥 ইউনিক'],['r','🔁 ফিরে দেখা']];
 const statLine=k=>{const m=stats()[k];if(!m)return '<span class="mu">এখনো ভিউ নেই</span>';return `<span>👁 ${bn(m.v)}</span><span>⏱ ${m.tm?dt2(m.sec):'—'}</span>`};
+const evK=k=>S.wv.filter(w=>w.k===k&&(!S.rng||w.at>=Date.now()-S.rng*864e5)),
+fv=k=>{const e=evK(k);return e.length?ft(Math.min(...e.map(w=>w.at))):'—'},
+pkh=k=>{const H=Array(24).fill(0);evK(k).forEach(w=>H[new Date(w.at).getHours()]++);const m=Math.max(...H);return m?hl(H.indexOf(m))+' ('+bn(m)+' ভিউ)':'—'},
+vwr=m=>[...m.u].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([c,n])=>esc(nm(c))+' '+bn(n)+' বার').join(' · ')||'—';
 const isA=k=>String(k||'').startsWith('f_'),lnum=t=>{const m=String(t||'').match(/(\d+)\D*$/);return m?+m[1]:0},VW=[['s','📺 সিরিজ অনুযায়ী'],['e','🎬 এপিসোড / ভিডিও অনুযায়ী']];
 function seriesStats(){const M=stats(),G={};S.items.forEach(it=>{const sn=(it.series||'').trim(),gk=sn?sn.toLowerCase():'~'+it.id,g=G[gk]||(G[gk]={name:sn||it.title,eps:[],v:0,sec:0,tm:0,u:new Set(),ue:new Map(),last:0}),m=M['f_'+it.id];g.eps.push({it,m});
  if(m){g.v+=m.v;g.sec+=m.sec;g.tm=g.tm||m.tm;g.last=Math.max(g.last,m.last);m.u.forEach((_,c)=>{g.u.add(c);(g.ue.get(c)||g.ue.set(c,new Set()).get(c)).add(m.k)})}});
@@ -136,7 +140,7 @@ function statBlock(k){const m=stats()[k],kr=(a,b)=>`<div class="kv"><small>${a}<
  return `<div class="card" style="margin:8px 0"><h3>📊 পরিসংখ্যান <small class="mu">(${S.rng?'গত '+bn(S.rng)+' দিন':'সব সময়'})</small></h3>`
  +kr('মোট ভিউ',bn(m.v))+kr('ইউনিক ভিউয়ার',bn(m.u.size))+kr('আবার দেখেছে (২+ বার)',bn(rpt(m))+' জন')+kr('মোট ওয়াচটাইম',m.tm?dt2(m.sec):'— (এই প্লেয়ারে মাপা যায় না)')
  +(m.tm?kr('গড় প্রতি ভিউ',dt2(avgV(m)))+(m.dur?kr('গড় কতটুকু দেখে',bn(pctV(m))+'% (দৈর্ঘ্য '+dt2(m.dur)+')'):''):'')
- +kr('শেষ দেখা',ago(m.last))+kr('জেলা অনুযায়ী',tl(u=>u.dist))+kr('পুরুষ/নারী',tl(u=>GN[u.gen]))
+ +kr('প্রথম ভিউ',fv(k))+kr('শেষ দেখা',ago(m.last))+kr('সবচেয়ে বেশি দেখে',pkh(k))+kr('ভিউয়ার (কে কতবার)',vwr(m))+kr('জেলা অনুযায়ী',tl(u=>u.dist))+kr('পুরুষ/নারী',tl(u=>GN[u.gen]))
  +`<h3 style="margin:14px 0 4px">📈 ৩০ দিনের ট্রেন্ড</h3>${lineSvg([{d:m.d30,c:'#7c5cff'}],daily(30).l,120)}<div class="bars" style="height:90px;margin-top:12px">${m.days.map((c,i)=>{const t=new Date(n-(6-i)*864e5);return `<div><b>${bn(c)}</b><i style="height:${Math.max(4,c/mx*70)}%"></i><small>${t.toLocaleDateString('bn-BD',{weekday:'short'})}</small></div>`}).join('')}</div></div>`}
 function statSheet(k){const a=S.items.find(x=>'f_'+x.id===k);sheet(`<h3 style="margin-top:6px">${esc(ttlOf(k,stats()[k]))}</h3>`+statBlock(k)+(a?'<button class="btn g" id="stE">✏️ সম্পাদনা করুন</button>':''));if(a)$('#stE').onclick=()=>itemSheet(a.id)}
 function vDash(){const U=S.users,n=Date.now(),D=864e5,act=U.filter(x=>n-(x.last||0)<D).length,nw=U.filter(x=>n-(x.first||0)<D).length,tot=U.reduce((a,x)=>a+(x.tot||0),0),pd=S.fb.filter(f=>!f.done).length;
@@ -156,7 +160,7 @@ function cl(){const q=S.q.toLowerCase();return S.cat.map((x,i)=>[x,i]).filter(([
 const TN={yt:'YouTube',drive:'Google Drive',tg:'Telegram',ia:'Archive.org',embed:'এমবেড প্লেয়ার',url:'সরাসরি ভিডিও'},
 isId=u=>/^[a-z0-9][\w.\-]{2,}$/i.test(u)&&!/\.(mp4|m4v|webm|mkv|mov|m3u8)$/i.test(u),
 det=u=>isId(u)?'ia':/youtu\.?be/.test(u)?'yt':/drive\.google\.com|docs\.google\.com/.test(u)?'drive':/t\.me\//.test(u)?'tg':/archive\.org\/(details|download)\//.test(u)?'ia':/dailymotion\.com|vimeo\.com/.test(u)?'embed':'url';
-function il(){const q=S.q.toLowerCase();return S.items.filter(x=>String(x.title||'').toLowerCase().includes(q)).map(x=>`<div class="rw cl" data-it="${x.id}"><span class="th" style="${x.poster?`background-image:url('${esc(x.poster)}')`:''}">${x.poster?'':'🎬'}</span><div class="fl"><b>${esc(x.title)}</b><small>${esc(x.series||'')} <i class="bd on">${TN[x.type]||''}</i></small><div class="pst">${statLine('f_'+x.id)}</div></div><span class="ch">›</span></div>`).join('')||'<p class="mu">এখনো কিছু যোগ করা হয়নি</p>'}
+function il(){const q=S.q.toLowerCase();return S.items.filter(x=>String(x.title||'').toLowerCase().includes(q)).map(x=>`<div class="rw cl" data-pk="f_${x.id}"><span class="th" style="${x.poster?`background-image:url('${esc(x.poster)}')`:''}">${x.poster?'':'🎬'}</span><div class="fl"><b>${esc(x.title)}</b><small>${esc(x.series||'')} <i class="bd on">${TN[x.type]||''}</i></small><div class="pst">${statLine('f_'+x.id)}</div></div><span class="ch">›</span></div>`).join('')||'<p class="mu">এখনো কিছু যোগ করা হয়নি</p>'}
 const vContent=()=>`<button class="btn" data-n="1">➕ নতুন কনটেন্ট যোগ করুন</button>${perf()}<input class="in" id="q" placeholder="🔍 কনটেন্ট খুঁজুন" value="${esc(S.q)}"><div class="card"><h3>অ্যাডমিন থেকে যোগ করা</h3><div id="il">${il()}</div></div><div class="card"><h3>catalog.json থেকে</h3><div id="cl">${cl()}</div></div>`;
 const rz=(f,W,H)=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas'),x=c.getContext('2d');if(H){c.width=W;c.height=H;const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(W-w)/2,(H-h)/2,w,h)}else{const k=Math.min(1,W/im.width);c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);x.drawImage(im,0,0,c.width,c.height)}URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',H?.78:.66))};im.onerror=no;im.src=u});
 const CV={src:null,url:'',fx:.5,fy:.5};
