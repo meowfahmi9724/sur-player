@@ -1158,7 +1158,7 @@ async function ourGo(){const T=++MVT,g=$('#mg'),mm=$('#mmsg');g.classList.add('o
    b.className='tvc';b.innerHTML='<div class="tvi"><img alt="" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover"></div><span></span><small></small>';
    const i=b.querySelector('img'),cand=kk.cand;let ci=0;const nx=()=>{if(ci<cand.length){i.src=cand[ci++]}else{i.onerror=null;i.style.objectFit='contain';i.src='icon.svg'}};i.onerror=nx;nx();
    b.querySelector('span').textContent=x.title||x.n||'নামহীন';
-   {const c=CN[grp(x)]||0;b.querySelector('small').textContent=(x.series||'')+(c>1?(x.series?' · ':'')+bn(c)+' পর্ব':'');b.dataset.k=lkey(x)}
+   {const c=CN[grp(x)]||0;b.querySelector('small').textContent=x.series||'';if(c>1){const pl=document.createElement('em');pl.className='epc';pl.innerHTML='<i>🎞</i>';pl.append('মোট '+bn(c)+'টি পর্ব');b.append(pl)}b.dataset.k=lkey(x)}
    {const bg=epBadge(x),sn=!!SN[lkey(x)],nw=!sn&&x.at&&Date.now()-x.at<2592e5;if(bg||sn||nw)b.classList.add('hb');
     if(bg){const t=document.createElement('u');t.className='cbt'+(/ফাইনাল|final|last|শেষ/i.test(bg)?' fin':'');t.textContent=bg;b.append(t);const n=(bg.match(/(?:EP|পর্ব)\s*([0-9০-৯]+)/i)||[])[1];if(n){const w=document.createElement('s');w.className='wm';w.textContent=n;b.append(w)}}
     if(sn||nw){const t=document.createElement('u');t.className=sn?'cbs':'cbn';t.textContent=sn?'✓ দেখা':'NEW';b.append(t)}}
@@ -1213,7 +1213,7 @@ $('#mvx').addEventListener('click',()=>{flushW();CURW=null});
 function ldOpen(x,k){if(k.ia)arcMeta(k.ia).catch(()=>{});const nm=x.title||x.n||'ভিডিও',$l=$('#ld');$('#ldi').src=k.im;$('#ldbg').style.backgroundImage=k.im?'url("'+String(k.im).replace(/"/g,'%22')+'")':'';$('#ldt').textContent=nm;$('#lds').textContent=x.series||'';
  $('#ldd').textContent=(ADMD[lkey(x)]||{}).desc||x.desc||'বিস্তারিত শীঘ্রই যোগ হবে।';
  const shs=(ADMD[lkey(x)]||{}).shots||x.shots||[],SG=$('#ldsg');SG.innerHTML='';$('#ldsh').hidden=!shs.length;shs.forEach(u=>{const w=document.createElement('div');w.className='shf';const i=document.createElement('img');i.src=u;i.alt='';i.loading='lazy';w.onclick=()=>{const o=document.createElement('div');o.className='ntc shv';const b=document.createElement('img');b.src=u;o.append(b);o.onclick=()=>o.remove();document.body.append(o)};w.append(i);SG.append(w)});
- const g=grp(x),eps=LDA.filter(([y])=>y!==x&&grp(y)===g).sort((a,b)=>lnum(a[0])-lnum(b[0])),E=$('#lde');E.innerHTML='';$('#ldeh').hidden=!eps.length;{const M=$('#ldm');M.innerHTML='';[x.series?'📺 '+x.series:'',epBadge(x)?'🏷 '+epBadge(x):'',eps.length?'🎞 মোট '+bn(eps.length+1)+' পর্ব':''].filter(Boolean).forEach(t=>{const i=document.createElement('i');i.textContent=t;M.append(i)})}
+ const g=grp(x),eps=LDA.filter(([y])=>y!==x&&grp(y)===g).sort((a,b)=>lnum(a[0])-lnum(b[0])),E=$('#lde');E.innerHTML='';$('#ldeh').hidden=!eps.length;{const M=$('#ldm');M.innerHTML='';[x.series?'📺 '+x.series:'',epBadge(x)?'🏷 '+epBadge(x):'',eps.length?'🎞 মোট '+bn(eps.length+1)+'টি পর্ব':''].filter(Boolean).forEach(t=>{const i=document.createElement('i');i.textContent=t;M.append(i)})}
  eps.forEach(([y,kk])=>{const b=document.createElement('button');b.className='btn g mini';b.textContent=y.title||y.n;b.onclick=()=>ldOpen(y,kk);E.append(b)});
  const go=()=>{$l.hidden=true;ourOpen(x,k);startW(x,k);{const q=L('seen',{});q[lkey(x)]=1;S('seen',q);markCard(lkey(x))}tel('watch',{k:lkey(x),t:nm})};$('#ldpl').onclick=$('#ldgo').onclick=go;$l.hidden=false;$l.scrollTop=0}
 $('#ldx').onclick=()=>{$('#ld').hidden=true};
@@ -1825,7 +1825,12 @@ if(!pfDone())setTimeout(()=>{if(pfDone())return;const o=document.createElement('
 .qd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:78px;padding:0 14px;border-radius:18px;font-size:20px;text-decoration:none;color:var(--tx);background:linear-gradient(160deg,rgba(255,255,255,.36),rgba(255,255,255,.1));border:1.5px solid rgba(255,255,255,.42);box-shadow:0 8px 20px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.6)}.qd small{font-size:11px;color:var(--mu)}
 #mvd>.btn,#mvd>a{display:flex;align-items:center;justify-content:center;padding:14px;border-radius:18px;font-weight:700;text-decoration:none}
 /* ===== থাম্বনেইলের কোণায় সিজন/এপিসোড সিল ===== */
-.tvc{position:relative}
+.tvc{position:relative;isolation:isolate}
+/* স্থির ভিডিও সবসময় কার্ডের উপরে, হেডার সবার উপরে */
+.mlh{z-index:10!important}
+#mlbody #mvf,#mlbody #plBox{z-index:6!important;box-shadow:0 0 0 10px var(--bg),0 14px 30px rgba(0,0,0,.35)!important}
+.epc{position:relative;z-index:1;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin:2px 3px 0;padding:5px 13px 5px 6px;border-radius:999px;font-style:normal;font-size:12.5px;font-weight:800;letter-spacing:.2px;color:color-mix(in srgb,var(--ac) 80%,var(--tx));background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 26%,transparent),color-mix(in srgb,var(--ac) 8%,transparent));border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.epc i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 70%,#fff),var(--ac));box-shadow:0 3px 8px color-mix(in srgb,var(--ac) 45%,transparent)}
 .tvi{position:relative;border-radius:22px;overflow:hidden;margin-bottom:8px;line-height:0}.tvi img{border-radius:0!important;display:block;width:100%}
 .rbw{position:absolute;left:0;top:0;width:96px;height:96px;overflow:hidden;pointer-events:none;text-decoration:none}
 .rb{position:absolute;left:-32px;top:17px;width:132px;transform:rotate(-45deg);text-align:center;font:800 11px/22px system-ui,sans-serif;font-style:normal;letter-spacing:.4px;color:#2a1700;text-shadow:0 1px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,#fde68a,#f5b020 55%,#d98a06);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.22)}
