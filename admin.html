@@ -217,7 +217,21 @@ $('#v').onclick=async e=>{const t=e.target.closest('[data-rg],[data-st],[data-vw
  else if(t.dataset.fx){if(!confirm('মুছে ফেলবেন?'))return;await db.collection('feedback').doc(t.dataset.fx).delete();S.fb=S.fb.filter(x=>x.id!==t.dataset.fx);render()}
  else if(t.id==='anp'){const a=$('#an').value.trim();if(!a)return toast('কিছু লিখুন');S.cfg={announce:a,id:Date.now()};await db.collection('config').doc('app').set(S.cfg);toast('প্রকাশ হয়েছে ✓')}
  else if(t.id==='anc'){S.cfg={};await db.collection('config').doc('app').set({});render();toast('মুছে গেছে')}
- else if(t.id==='ins')(dp=dp||window.__dp)?(dp.prompt(),dp.userChoice.then(()=>{dp=window.__dp=null}).catch(()=>{})):toast('এই মুহূর্তে ব্রাউজার ইন্সটল অনুমতি দিচ্ছে না। পেজ রিফ্রেশ করে আবার চেষ্টা করুন, না হলে ব্রাউজার মেনু থেকে Install app / Add to Home screen দিন');else if(t.id==='rf'){await load();toast('রিফ্রেশ হয়েছে')}else if(t.id==='lo')auth.signOut()};
+ else if(t.id==='ins')(dp=dp||window.__dp)?(dp.prompt(),dp.userChoice.then(()=>{dp=window.__dp=null}).catch(()=>{})):instDiag();else if(t.id==='rf'){await load();toast('রিফ্রেশ হয়েছে')}else if(t.id==='lo')auth.signOut()};
 $('#v').oninput=e=>{if(e.target.id==='q'){S.q=e.target.value;$('#cl').innerHTML=cl();$('#il').innerHTML=il()}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+async function instDiag(){const r=[];try{
+if(matchMedia('(display-mode: standalone)').matches)r.push('ℹ️ আপনি এখন অ্যাপ মোডেই আছেন (ইতিমধ্যে ইন্সটল করা)। ব্রাউজারে খুলে চেষ্টা করুন।');
+if(!isSecureContext)r.push('❌ সাইট HTTPS নয়');
+let mu=document.querySelector('link[rel=manifest]').href,res=await fetch(mu,{cache:'no-store'});
+if(!res.ok)r.push('❌ admin.webmanifest পাওয়া যায়নি ('+res.status+')');
+else{let m;try{m=await res.json()}catch{r.push('❌ admin.webmanifest-এ JSON ভুল আছে')}
+if(m){const ic=m.icons||[];let has192=0,has512=0;
+for(const i of ic){const u=new URL(i.src,mu);let ok=false;try{ok=(await fetch(u,{cache:'no-store'})).ok}catch{}
+if(!ok)r.push('❌ আইকন পাওয়া যায়নি: '+i.src);else{const z=String(i.sizes||'');if(/192/.test(z)&&/png/.test(i.type||''))has192=1;if(/512/.test(z)&&/png/.test(i.type||''))has512=1}}
+if(!has192||!has512)r.push('❌ কাজ করা ১৯২ ও ৫১২ PNG আইকন লাগবে');
+const st=new URL(m.start_url||'.',mu),sc=new URL(m.scope||'.',mu);if(!st.href.startsWith(sc.href))r.push('❌ start_url স্কোপের বাইরে');}}
+if(!navigator.serviceWorker||!navigator.serviceWorker.controller)r.push('⚠️ সার্ভিস ওয়ার্কার এখনো এই পেজকে কন্ট্রোল করছে না (একবার পেজ রিলোড দিন)')}catch(e){r.push('⚠️ চেক করতে সমস্যা: '+e.message)}
+alert(r.length?'ইন্সটল হচ্ছে না কারণ:\n\n'+r.join('\n'):'ফাইল সব ঠিক আছে। তবু Chrome প্রম্পট দেয়নি।\n\n• Chrome মেনুতে "Install app" আছে কিনা দেখুন\n• আগে এই অ্যাডমিন অ্যাপ ইন্সটল থাকলে ফোন থেকে মুছুন\n• ইনকগনিটো/ডেস্কটপ-সাইট মোড বন্ধ করুন\n• Chrome-এর সাইট ডেটা মুছে পেজ রিলোড দিন')}
 </script></body></html>
