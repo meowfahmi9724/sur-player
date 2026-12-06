@@ -417,7 +417,7 @@ main,section{max-width:100%;overflow-x:clip}
  <div class="row" style="margin-top:8px"><a class="btn g" id="wa" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none">WhatsApp</a><a class="btn g" id="tg" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none">Telegram</a></div>
  <p style="color:var(--mu);margin-top:8px;font-size:13px">ফেসবুক, ইন্সটা, মেসেঞ্জারে পাঠাতে “শেয়ার করুন” চেপে অ্যাপ বেছে নিন।</p>
 </section>
-<div id="ld" hidden><button id="ldx">← ফিরুন</button><div class="ldp"><img id="ldi" alt=""><button id="ldpl" aria-label="চালান">▶</button></div><div class="ldb"><h2 id="ldt"></h2><small id="lds"></small><button class="btn" id="ldgo" style="display:block;width:100%;margin:12px 0">▶ চালান</button><h3>বিস্তারিত</h3><p id="ldd"></p><h3 id="ldeh">আরও পর্ব</h3><div id="lde"></div></div></div>
+<div id="ld" hidden><button id="ldx">← ফিরুন</button><div class="ldp"><img id="ldi" alt=""><button id="ldpl" aria-label="চালান">▶</button></div><div class="ldb"><h2 id="ldt"></h2><small id="lds"></small><button class="btn" id="ldgo" style="display:block;width:100%;margin:12px 0">▶ চালান</button><h3>বিস্তারিত</h3><p id="ldd"></p><h3 id="ldsh" hidden>📸 স্ক্রিনশট</h3><div id="ldsg"></div><h3 id="ldeh">আরও পর্ব</h3><div id="lde"></div></div></div>
 <section id="set"><div class="edwrap"><button id="edBtn">✍️ সম্পাদক</button></div>
  <div class="card" style="margin-top:0"><h3>📶 ডাটা সেভার</h3><div class="chips" id="dsw"><button data-v="0">বন্ধ</button><button data-v="1">চালু</button></div><small>চালু থাকলে টিভি ও সিনেমা কম কোয়ালিটিতে চলে, ডাটা কম খরচ হয়। YouTube নিজের ইচ্ছামতো কোয়ালিটি ঠিক করে, আমরা সবচেয়ে কম চাই।</small></div>
  <div class="card"><h3>মোড</h3><div class="chips" id="tmode"><button data-m="auto">অটো</button><button data-m="light">লাইট</button><button data-m="dark">ডার্ক</button></div></div>
@@ -1119,7 +1119,7 @@ async function ourGo(){const g=$('#mg'),mm=$('#mmsg');g.innerHTML='';$('#mres').
    const pz=String((ADMD[lkey(x)]||{}).poster||x.poster||x.cover||x.thumb||x.thumbnail||x.image||x.img||'').trim(),
    cand=[pz,v?'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg':'',d?'https://drive.google.com/thumbnail?id='+d+'&sz=w400':'',ia?'https://archive.org/services/img/'+ia:''].filter(Boolean),
    im=cand[0]||'icon.svg',b=document.createElement('button');
-   b.className='tvc';b.innerHTML='<img alt="" loading="lazy" style="width:100%;height:110px;object-fit:cover"><span></span><small></small>';
+   b.className='tvc';b.innerHTML='<img alt="" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover"><span></span><small></small>';
    const i=b.querySelector('img');let ci=0;const nx=()=>{if(ci<cand.length){i.src=cand[ci++]}else{i.onerror=null;i.style.objectFit='contain';i.src='icon.svg'}};i.onerror=nx;nx();
    b.querySelector('span').textContent=x.title||x.n||'নামহীন';
    b.querySelector('small').textContent=x.series||'';
@@ -1163,6 +1163,7 @@ function sendHit(o){if(!FB)return;const t=Date.now();if(!o&&t-L('hitt',0)<18e5)r
  FB.ready.then(u=>{const d={name:L('un',''),dist:L('ud',''),gen:L('ug',''),first:L('first',t),last:t,tot:T,mv:M,tv:V,ua:(navigator.userAgent||'').slice(0,160),scr:screen.width+'×'+screen.height,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),lang:navigator.language||''};if(o==='open')d.n=FB.inc(1);return FB.db.collection('users').doc(u.uid).set(d,{merge:true})}).catch(()=>{})}
 function ldOpen(x,k){if(k.ia)arcMeta(k.ia).catch(()=>{});const nm=x.title||x.n||'ভিডিও',$l=$('#ld');$('#ldi').src=k.im;$('#ldt').textContent=nm;$('#lds').textContent=x.series||'';
  $('#ldd').textContent=(ADMD[lkey(x)]||{}).desc||x.desc||'বিস্তারিত শীঘ্রই যোগ হবে।';
+ const shs=(ADMD[lkey(x)]||{}).shots||x.shots||[],SG=$('#ldsg');SG.innerHTML='';$('#ldsh').hidden=!shs.length;shs.forEach(u=>{const i=document.createElement('img');i.src=u;i.alt='';i.loading='lazy';i.onclick=()=>{const o=document.createElement('div');o.className='ntc shv';const b=document.createElement('img');b.src=u;o.append(b);o.onclick=()=>o.remove();document.body.append(o)};SG.append(i)});
  const g=grp(x),eps=LDA.filter(([y])=>y!==x&&grp(y)===g).sort((a,b)=>lnum(a[0])-lnum(b[0])),E=$('#lde');E.innerHTML='';$('#ldeh').hidden=!eps.length;
  eps.forEach(([y,kk])=>{const b=document.createElement('button');b.className='btn g mini';b.textContent=y.title||y.n;b.onclick=()=>ldOpen(y,kk);E.append(b)});
  const go=()=>{$l.hidden=true;ourOpen(x,k);tel('watch',{k:lkey(x),t:nm})};$('#ldpl').onclick=$('#ldgo').onclick=go;$l.hidden=false;$l.scrollTop=0}
@@ -1420,8 +1421,8 @@ $('#bki').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   ks.forEach(k=>{try{localStorage.setItem(k,j.d[k])}catch{}});toast('রিস্টোর হয়েছে, রিলোড হচ্ছে…');setTimeout(()=>location.reload(),900)}
  catch{toast('এটা সঠিক ব্যাকআপ ফাইল নয়')}};
 /* আপডেট পপআপ */
-const APP_VER='2026-12-06-t';
-const CHG=["🎬 পর্বের তালিকা ও বিস্তারিত পেজ এখন পড়তে আরও সহজ"];
+const APP_VER='2026-12-06-u';
+const CHG=["📸 সিনেমা/সিরিজের পেজে এখন স্ক্রিনশট দেখা যাবে"];
 function pop(title,lines,btn,fn,cancel){const o=document.createElement('div');o.className='upd';const c=document.createElement('div');const h=document.createElement('h3');h.textContent=title;c.append(h);lines.forEach(l=>{const p=document.createElement('p');p.textContent=l;c.append(p)});
  const r=document.createElement('div');r.className='row';r.style.cssText='margin-top:14px;gap:8px';const b=document.createElement('button');b.className='btn';b.textContent=btn;b.onclick=()=>{o.remove();fn&&fn()};r.append(b);
  if(cancel){const x=document.createElement('button');x.className='btn g';x.textContent='পরে';x.onclick=()=>o.remove();r.append(x)}c.append(r);o.append(c);document.body.append(o)}
@@ -1630,6 +1631,9 @@ function premChips(sel){const c=$(sel);if(!c||c.classList.contains('pc'))return;
  c.classList.add('pc');if(c.children.length>5)c.classList.add('r2')}
 ['#tcat','#mch','#rch','#pch'].forEach(premChips);
 </script><style>
+#ld .ldp img{aspect-ratio:16/9;max-height:none}
+#ldsg{display:flex;flex-direction:column;gap:10px;padding:0 4px}#ldsg img{width:100%;border-radius:14px;display:block;background:#222}
+.ntc.shv{padding:10px;background:rgba(0,0,0,.92)}.ntc.shv img{max-width:100%;max-height:92vh;border-radius:10px}
 #ld #lds{color:#aab4d0}
 #ld .ldb h3{font-size:19px;font-weight:700;color:#fff;margin:24px 0 12px;padding:9px 14px;border-radius:12px;border-left:4px solid #fbbf24;background:linear-gradient(90deg,rgba(251,191,36,.22),rgba(251,191,36,.05) 55%,transparent)}
 #ld .ldb h3[hidden]{display:none}
