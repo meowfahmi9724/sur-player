@@ -1,0 +1,19 @@
+{
+ "id": "/admin.html",
+ "name": "সুর প্লেয়ার · অ্যাডমিন",
+ "short_name": "সুর অ্যাডমিন",
+ "start_url": "admin.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#070a12",
+ "theme_color": "#070a12",
+ "lang": "bn",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
