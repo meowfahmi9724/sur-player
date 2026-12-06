@@ -1153,12 +1153,12 @@ async function ourPrep(fresh){
   A.push([x,{v,d,t,im:cand[0]||'icon.svg',u,ia,e,cand}])});
  LDA=A;ourT=Date.now();return A}
 async function ourGo(){const T=++MVT,g=$('#mg'),mm=$('#mmsg');g.classList.add('og');g.innerHTML='';$('#mres').innerHTML='';mm.textContent='লোড হচ্ছে…';
- try{const A=await ourPrep(1);if(T!==MVT)return;g.innerHTML='';const CN={},TT={},SN=L('seen',{});A.forEach(([x])=>{const q=grp(x);CN[q]=(CN[q]||0)+1;if(+x.total>0)TT[q]=Math.max(TT[q]||0,Math.min(999,+x.total))});
+ try{const A=await ourPrep(1);if(T!==MVT)return;g.innerHTML='';const CN={},TT={},SN=L('seen',{});A.forEach(([x])=>{const q=sgrp(x);CN[q]=(CN[q]||0)+epSpan(x);if(+x.total>0)TT[q]=Math.max(TT[q]||0,Math.min(999,+x.total))});
   A.forEach(([x,kk])=>{const b=document.createElement('button');
    b.className='tvc';b.innerHTML='<div class="tvi"><img alt="" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover"></div><span></span><small></small>';
    const i=b.querySelector('img'),cand=kk.cand;let ci=0;const nx=()=>{if(ci<cand.length){i.src=cand[ci++]}else{i.onerror=null;i.style.objectFit='contain';i.src='icon.svg'}};i.onerror=nx;nx();
    b.querySelector('span').textContent=x.title||x.n||'নামহীন';
-   {const c=TT[grp(x)]||CN[grp(x)]||0;b.querySelector('small').textContent=x.series||'';if(c>1){const pl=document.createElement('em');pl.className='epc';pl.innerHTML='<i>🎞</i>';pl.append('মোট '+bn(c)+'টি পর্ব');b.append(pl)}b.dataset.k=lkey(x)}
+   {const c=TT[sgrp(x)]||CN[sgrp(x)]||0;b.querySelector('small').textContent=x.series||'';if(c>1){const pl=document.createElement('em');pl.className='epc';pl.innerHTML='<i>🎞</i>';pl.append('মোট '+bn(c)+'টি পর্ব');b.append(pl)}b.dataset.k=lkey(x)}
    {const bg=epBadge(x),sn=!!SN[lkey(x)],nw=!sn&&x.at&&Date.now()-x.at<2592e5;if(bg||sn||nw)b.classList.add('hb');
     if(bg){const t=document.createElement('u');t.className='cbt'+(/ফাইনাল|final|last|শেষ/i.test(bg)?' fin':'');t.textContent=bg;b.append(t);const n=(bg.match(/(?:EP|পর্ব)\s*([0-9০-৯]+(?:\s*[-–]\s*[0-9০-৯]+)?)/i)||[])[1];if(n){const w=document.createElement('s');w.className='wm'+(/[-–]/.test(n)?' rg':'');w.textContent=n.replace(/\s+/g,'');b.append(w)}}
     if(sn||nw){const t=document.createElement('u');t.className=sn?'cbs':'cbn';t.textContent=sn?'✓ দেখা':'NEW';b.append(t)}}
@@ -1189,18 +1189,24 @@ const fkey=k=>String(k).replace(/[\/#?\[\]\s]+/g,'_').slice(0,120),
 lkey=x=>fkey(x.id||x.title||x.n||''),
 grp=x=>String(x.series||String(x.title||x.n||'').replace(/[\s\-–:|]*(?:ep(?:isode)?\.?|পর্ব|e)\s*\d+.*$/i,'')).trim().toLowerCase(),
 lnum=x=>{const m=String(x.title||x.n||'').match(/(\d+)\D*$/);return m?+m[1]:0};
-function serMeta(x,f){const ok=v=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length);if(ok(x[f]))return x[f];const g=grp(x);let b=null;LDA.forEach(([y])=>{if(grp(y)===g&&ok(y[f])&&(!b||(y.at||0)>(b.at||0)))b=y});return b?b[f]:''}
+const bnD=s=>String(s||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+function seasonOf(x){let v=x.season;if(v!=null&&String(v).trim()!==''){v=bnD(v).trim();const m=v.match(/\d+/);return m?String(parseInt(m[0],10)):v.toLowerCase()}
+ const t=bnD((x.title||x.n||'')+' '+(x.badge||'')),m=t.match(/season\s*0*(\d+)/i)||t.match(/সিজন\s*0*(\d+)/)||t.match(/(?:^|[^a-z0-9])s\s*0*(\d{1,2})\s*[-_. ]*e/i);return m?String(parseInt(m[1],10)):''}
+const sgrp=x=>grp(x)+'|'+seasonOf(x);
+function epSpan(x){const t=bnD((x.title||x.n||'')+' '+(x.badge||'')),m=t.match(/(?:^|[^a-z])e(?:p|pisode)?\.?\s*0*(\d+)\s*[-–—]\s*(?:e(?:p)?\.?\s*)?0*(\d+)/i);if(m){const n=+m[2]-+m[1]+1;if(n>1&&n<=50)return n}return 1}
+const SEASONAL=['status','season','days','dtime','total','ecnt'];
+function serMeta(x,f){const ok=v=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length);if(ok(x[f]))return x[f];const sea=SEASONAL.includes(f),g=sea?sgrp(x):grp(x);let b=null;LDA.forEach(([y])=>{if((sea?sgrp(y):grp(y))===g&&ok(y[f])&&(!b||(y.at||0)>(b.at||0)))b=y});return b&&f==='season'?b[f]:b?b[f]:''}
 const DYL=[[6,'শনি'],[0,'রবি'],[1,'সোম'],[2,'মঙ্গল'],[3,'বুধ'],[4,'বৃহ'],[5,'শুক্র']],DYF={6:'শনিবার',0:'রবিবার',1:'সোমবার',2:'মঙ্গলবার',3:'বুধবার',4:'বৃহস্পতিবার',5:'শুক্রবার'};
 const VOPT=[['must','🔥','Must Watch','অবশ্যই দেখুন','#34d399'],['good','👍','Good','ভালো লেগেছে','#22d3ee'],['avg','😐','Average','মোটামুটি','#fbbf24'],['bad','👎','Bad','ভালো লাগেনি','#fb7185']];
 let MYV=L('myv',{}),LDVU=null;
 const bs=v=>/^\d+$/.test(String(v))?bn(v):v;
 function ldInfo(x,k){
  const ti=x.title||x.n||'',ty=serMeta(x,'ctype'),lg=serMeta(x,'lang'),ql=serMeta(x,'qual'),sb=serMeta(x,'subl'),st=serMeta(x,'status'),sn=serMeta(x,'season'),dys=serMeta(x,'days')||[],dtm=serMeta(x,'dtime'),tr=serMeta(x,'trailer'),
- tot=serTotal(x),g=grp(x),cnt=LDA.filter(([y])=>grp(y)===g).length;
+ tot=serTotal(x),cnt=serAdded(x);
  const ov=$('#ldov');ov.innerHTML='';[[ql,'q'],[sb?'CC '+sb:'','s'],[lg,'l'],[ty,'t']].forEach(([v,c])=>{if(!v)return;const s=document.createElement('span');s.className='ov '+c;s.textContent=v;ov.append(s)});
  const sc=$('#ldst');sc.innerHTML='';const chip=(t,c)=>{const i=document.createElement('i');i.className=c||'';i.textContent=t;sc.append(i)};
  if(st==='ongoing')chip('চলমান','on');else if(st==='ended')chip('🏁 শেষ','end');
- if(sn)chip('সিজন '+bs(sn)+(st==='ended'?' শেষ':''));
+ const sn2=sn||seasonOf(x);if(sn2)chip('সিজন '+bs(sn2)+(st==='ended'?' শেষ':''));
  if(tot>1)chip('🎞 মোট '+bn(tot)+'টি পর্ব');
  if(tot>1&&cnt>=tot)chip('✅ সব পর্ব আছে','ok');else if(tot>1||cnt>1)chip('📥 '+bn(cnt)+'টি পর্ব যোগ হয়েছে');
  sc.hidden=!sc.children.length;
@@ -1225,7 +1231,8 @@ function ldVote(x){const box=$('#ldvt'),hd=$('#ldvh');if(LDVU){LDVU();LDVU=null}
   bt.set(ref,up,{merge:true});if(next)bt.set(ur,{v:next,at:Date.now()});else bt.delete(ur);await bt.commit();MYV[key]=next;S('myv',MYV)}catch{mine=prev;draw();toast('ভোট দেওয়া গেল না, পরে চেষ্টা করুন')}busy=false};
  draw();LDVU=ref.onSnapshot(d=>{data=d.exists?d.data():{};draw()},()=>{});
  FB.ready.then(u=>ref.collection('u').doc(u.uid).get()).then(d=>{if(d&&d.exists){mine=d.data().v||'';MYV[key]=mine;S('myv',MYV);draw()}}).catch(()=>{})}
-function serTotal(x){const g=grp(x);let t=0,c=0;LDA.forEach(([y])=>{if(grp(y)===g){c++;if(+y.total>0)t=Math.max(t,Math.min(999,+y.total))}});return t||c}
+function serAdded(x){const g=sgrp(x);let c=0,m=0;LDA.forEach(([y])=>{if(sgrp(y)===g){c+=epSpan(y);if(+y.ecnt>0)m=Math.max(m,Math.min(999,+y.ecnt))}});return m||c}
+function serTotal(x){const g=sgrp(x);let t=0;LDA.forEach(([y])=>{if(sgrp(y)===g&&+y.total>0)t=Math.max(t,Math.min(999,+y.total))});return t||serAdded(x)}
 function notice(t){const o=document.createElement('div');o.className='nt3';
  o.innerHTML='<div class="nt3o a"></div><div class="nt3o b"></div><div class="nt3o c"></div><div class="nt3sp"></div><div class="nt3w"><div class="nt3c" role="dialog" aria-modal="true" aria-label="নোটিশ"><div class="nt3r"><div class="nt3in"><div class="nt3sh"></div><div class="nt3ic"><span class="rng"></span><span class="rng r2"></span><b>🔔</b></div><small class="nt3k">সুর · নতুন ঘোষণা</small><h3>গুরুত্বপূর্ণ নোটিশ</h3><p></p><div class="nt3dt"></div><button type="button" class="nt3b"><span>ঠিক আছে, বুঝেছি</span></button></div></div></div></div>';
  o.querySelector('p').textContent=t;o.querySelector('.nt3dt').textContent='📅 '+new Date().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});
