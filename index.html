@@ -442,7 +442,7 @@ main,section{max-width:100%;overflow-x:clip}
  <div class="row" style="margin-top:8px"><a class="btn g" id="wa" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none">WhatsApp</a><a class="btn g" id="tg" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none">Telegram</a></div>
  <p style="color:var(--mu);margin-top:8px;font-size:13px">ফেসবুক, ইন্সটা, মেসেঞ্জারে পাঠাতে “শেয়ার করুন” চেপে অ্যাপ বেছে নিন।</p>
 </section>
-<div id="ld" hidden><div id="ldbg"></div><button id="ldx" class="bk"><i>‹</i><span>ফিরে যান</span></button><div class="ldp"><img id="ldi" alt=""><button id="ldpl" aria-label="চালান">▶</button></div><div class="ldb"><h2 id="ldt"></h2><div id="ldm"></div><small id="lds"></small><button class="btn" id="ldgo" style="display:block;width:100%;margin:12px 0">▶ চালান</button><h3>বিস্তারিত</h3><p id="ldd"></p><h3 id="ldsh" hidden>📸 স্ক্রিনশট</h3><div id="ldsg"></div><h3 id="ldeh">আরও পর্ব</h3><div id="lde"></div></div></div>
+<div id="ld" hidden><div id="ldbg"></div><button id="ldx" class="bk"><i>‹</i><span>ফিরে যান</span></button><div class="ldp"><img id="ldi" alt=""><button id="ldpl" aria-label="চালান">▶</button><div id="ldov"></div></div><div class="ldb"><h2 id="ldt"></h2><div id="ldm"></div><div id="ldst" hidden></div><div id="ldsc" hidden></div><div id="ldig"></div><button type="button" class="btn g" id="ldtr" hidden>🎬 ট্রেইলার দেখুন</button><small id="lds"></small><button class="btn" id="ldgo" style="display:block;width:100%;margin:12px 0">▶ চালান</button><h3>বিস্তারিত</h3><p id="ldd"></p><h3 id="ldsh" hidden>📸 স্ক্রিনশট</h3><div id="ldsg"></div><h3 id="ldvh">🗳 আপনার মতামত</h3><div id="ldvt"></div><h3 id="ldeh">আরও পর্ব</h3><div id="lde"></div></div></div>
 <div id="mlp" hidden><div class="mlh"><button type="button" class="btn g bk" id="mlb"><i>‹</i><span>ফিরে যান</span></button><div id="mlt"></div><button type="button" id="mls" hidden aria-label="সার্চ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>সিনেমা, নাটক বা সিরিজ খুঁজুন…</span><b>খুঁজুন</b></button></div><div id="mlbody"></div></div>
 <div id="sq" hidden><div class="sqh"><button type="button" class="ib bk" id="sqb" aria-label="ফিরে যান"><i>‹</i><span>ফিরে যান</span></button><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sqi" type="search" placeholder="সিনেমা, নাটক বা সিরিজের নাম…" autocomplete="off" enterkeyhint="search"><button type="button" class="btn" id="sqg" aria-label="খুঁজুন">খুঁজুন</button></div></div><div id="sqm"></div><div id="sqr"></div></div>
 <section id="set"><div class="edwrap"><button id="edBtn">✍️ সম্পাদক</button></div>
@@ -1189,6 +1189,42 @@ const fkey=k=>String(k).replace(/[\/#?\[\]\s]+/g,'_').slice(0,120),
 lkey=x=>fkey(x.id||x.title||x.n||''),
 grp=x=>String(x.series||String(x.title||x.n||'').replace(/[\s\-–:|]*(?:ep(?:isode)?\.?|পর্ব|e)\s*\d+.*$/i,'')).trim().toLowerCase(),
 lnum=x=>{const m=String(x.title||x.n||'').match(/(\d+)\D*$/);return m?+m[1]:0};
+function serMeta(x,f){const ok=v=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length);if(ok(x[f]))return x[f];const g=grp(x);let b=null;LDA.forEach(([y])=>{if(grp(y)===g&&ok(y[f])&&(!b||(y.at||0)>(b.at||0)))b=y});return b?b[f]:''}
+const DYL=[[6,'শনি'],[0,'রবি'],[1,'সোম'],[2,'মঙ্গল'],[3,'বুধ'],[4,'বৃহ'],[5,'শুক্র']],DYF={6:'শনিবার',0:'রবিবার',1:'সোমবার',2:'মঙ্গলবার',3:'বুধবার',4:'বৃহস্পতিবার',5:'শুক্রবার'};
+const VOPT=[['must','🔥','Must Watch','অবশ্যই দেখুন','#34d399'],['good','👍','Good','ভালো লেগেছে','#22d3ee'],['avg','😐','Average','মোটামুটি','#fbbf24'],['bad','👎','Bad','ভালো লাগেনি','#fb7185']];
+let MYV=L('myv',{}),LDVU=null;
+const bs=v=>/^\d+$/.test(String(v))?bn(v):v;
+function ldInfo(x,k){
+ const ti=x.title||x.n||'',ty=serMeta(x,'ctype'),lg=serMeta(x,'lang'),ql=serMeta(x,'qual'),sb=serMeta(x,'subl'),st=serMeta(x,'status'),sn=serMeta(x,'season'),dys=serMeta(x,'days')||[],dtm=serMeta(x,'dtime'),tr=serMeta(x,'trailer'),
+ tot=serTotal(x),g=grp(x),cnt=LDA.filter(([y])=>grp(y)===g).length;
+ const ov=$('#ldov');ov.innerHTML='';[[ql,'q'],[sb?'CC '+sb:'','s'],[lg,'l'],[ty,'t']].forEach(([v,c])=>{if(!v)return;const s=document.createElement('span');s.className='ov '+c;s.textContent=v;ov.append(s)});
+ const sc=$('#ldst');sc.innerHTML='';const chip=(t,c)=>{const i=document.createElement('i');i.className=c||'';i.textContent=t;sc.append(i)};
+ if(st==='ongoing')chip('চলমান','on');else if(st==='ended')chip('🏁 শেষ','end');
+ if(sn)chip('সিজন '+bs(sn)+(st==='ended'?' শেষ':''));
+ if(tot>1)chip('🎞 মোট '+bn(tot)+'টি পর্ব');
+ if(tot>1&&cnt>=tot)chip('✅ সব পর্ব আছে','ok');else if(tot>1||cnt>1)chip('📥 '+bn(cnt)+'টি পর্ব যোগ হয়েছে');
+ sc.hidden=!sc.children.length;
+ const sh=$('#ldsc');sh.innerHTML='';
+ if(st==='ongoing'&&dys.length){const t0=new Date().getDay();let best=7,bd=0;dys.forEach(d=>{const df=(d-t0+7)%7;if(df<best){best=df;bd=d}});
+  const b=document.createElement('b');b.textContent='📅 নতুন পর্ব আসে';const r=document.createElement('div');r.className='dyr';
+  DYL.forEach(([n,l])=>{const s=document.createElement('span');s.textContent=l;if(dys.includes(n))s.classList.add('on');if(n===t0)s.classList.add('today');r.append(s)});
+  const sm=document.createElement('small');sm.textContent=(best===0?'🔔 আজই নতুন পর্ব আসবে':'⏳ পরের পর্ব: '+DYF[bd]+' ('+bn(best)+' দিন পরে)')+(dtm?' · '+dtm:'');
+  sh.append(b,r,sm);sh.hidden=false}else sh.hidden=true;
+ const ig=$('#ldig');ig.innerHTML='';[['ধরণ',ty,'t'],['ভাষা',lg,'l'],['কোয়ালিটি',ql,'q']].forEach(([a,v,c])=>{if(!v)return;const d=document.createElement('div');d.className='ig '+c;const s=document.createElement('small');s.textContent=a;const b=document.createElement('b');b.textContent=v;d.append(s,b);ig.append(d)});
+ const m=String(tr||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||(/^[\w-]{11}$/.test(tr)?[0,tr]:null),tb=$('#ldtr');tb.hidden=!m;
+ tb.onclick=()=>{if(!m)return;if(LDVU){LDVU();LDVU=null}$('#ld').hidden=true;q=[{id:'y'+m[1],vid:m[1],n:ti+' · ট্রেইলার',ar:'ট্রেইলার',im:'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg',src:'YouTube'}];play(0)};
+ ldVote(x)}
+const voteKey=x=>{const s=String(x.series||'').trim().toLowerCase();return fkey('v_'+(s||x.id||x.title||''))};
+function ldVote(x){const box=$('#ldvt'),hd=$('#ldvh');if(LDVU){LDVU();LDVU=null}if(!FB){hd.hidden=true;box.innerHTML='';return}hd.hidden=false;
+ const key=voteKey(x),ref=FB.db.collection('votes').doc(key);let data={},mine=MYV[key]||'',busy=false;
+ const draw=()=>{const c={},t0=VOPT.reduce((a,o)=>a+(c[o[0]]=Math.max(0,+data['c_'+o[0]]||0)),0),pct=t0?Math.round((c.must+c.good)/t0*100):0,vd=!t0?'এখনো কেউ ভোট দেননি':pct>=70?'Worth Watching':pct>=40?'একবার দেখা যায়':'মিশ্র প্রতিক্রিয়া';
+  box.innerHTML='<div class="vsm"><b>'+(t0?bn(pct)+'%':'—')+'</b><span>'+vd+'</span><em><u></u> লাইভ</em></div><div class="vbar">'+VOPT.map(o=>'<i style="width:'+(t0?c[o[0]]/t0*100:0)+'%;background:'+o[4]+'"></i>').join('')+'</div><p class="vtx">'+(t0?bn(pct)+'% দর্শক এটি দেখার পরামর্শ দিয়েছেন':'প্রথম ভোটটা আপনিই দিন')+' · মোট '+bn(t0)+'টি ভোট</p>'+VOPT.map(o=>'<button type="button" class="vo'+(mine===o[0]?' on':'')+'" data-o="'+o[0]+'" style="--c:'+o[4]+'"><s></s><span class="ve">'+o[1]+'</span><div><b>'+o[2]+'</b><small>'+o[3]+'</small></div><em>'+bn(c[o[0]])+'</em></button>').join('')+'<small class="vh">'+(mine?'আবার চাপলে নিজের ভোট তুলে নিতে পারবেন':'একটি অপশনে চাপ দিয়ে ভোট দিন')+'</small>';
+  box.querySelectorAll('.vo').forEach(b=>b.onclick=()=>cast(b.dataset.o))};
+ const cast=async o=>{if(busy)return;busy=true;const prev=mine,next=prev===o?'':o;mine=next;draw();try{try{navigator.vibrate&&navigator.vibrate(15)}catch{}
+  const u=await FB.ready,ur=ref.collection('u').doc(u.uid),bt=FB.db.batch(),up={t:String(x.series||x.title||'').slice(0,80),at:Date.now()};if(prev)up['c_'+prev]=FB.inc(-1);if(next)up['c_'+next]=FB.inc(1);
+  bt.set(ref,up,{merge:true});if(next)bt.set(ur,{v:next,at:Date.now()});else bt.delete(ur);await bt.commit();MYV[key]=next;S('myv',MYV)}catch{mine=prev;draw();toast('ভোট দেওয়া গেল না, পরে চেষ্টা করুন')}busy=false};
+ draw();LDVU=ref.onSnapshot(d=>{data=d.exists?d.data():{};draw()},()=>{});
+ FB.ready.then(u=>ref.collection('u').doc(u.uid).get()).then(d=>{if(d&&d.exists){mine=d.data().v||'';MYV[key]=mine;S('myv',MYV);draw()}}).catch(()=>{})}
 function serTotal(x){const g=grp(x);let t=0,c=0;LDA.forEach(([y])=>{if(grp(y)===g){c++;if(+y.total>0)t=Math.max(t,Math.min(999,+y.total))}});return t||c}
 function notice(t){const o=document.createElement('div');o.className='nt3';
  o.innerHTML='<div class="nt3o a"></div><div class="nt3o b"></div><div class="nt3o c"></div><div class="nt3sp"></div><div class="nt3w"><div class="nt3c" role="dialog" aria-modal="true" aria-label="নোটিশ"><div class="nt3r"><div class="nt3in"><div class="nt3sh"></div><div class="nt3ic"><span class="rng"></span><span class="rng r2"></span><b>🔔</b></div><small class="nt3k">সুর · নতুন ঘোষণা</small><h3>গুরুত্বপূর্ণ নোটিশ</h3><p></p><div class="nt3dt"></div><button type="button" class="nt3b"><span>ঠিক আছে, বুঝেছি</span></button></div></div></div></div>';
@@ -1223,10 +1259,10 @@ $('#mvx').addEventListener('click',()=>{flushW();CURW=null});
 function ldOpen(x,k){if(k.ia)arcMeta(k.ia).catch(()=>{});const nm=x.title||x.n||'ভিডিও',$l=$('#ld');$('#ldi').src=k.im;$('#ldbg').style.backgroundImage=k.im?'url("'+String(k.im).replace(/"/g,'%22')+'")':'';$('#ldt').textContent=nm;$('#lds').textContent=x.series||'';
  $('#ldd').textContent=(ADMD[lkey(x)]||{}).desc||x.desc||'বিস্তারিত শীঘ্রই যোগ হবে।';
  const shs=(ADMD[lkey(x)]||{}).shots||x.shots||[],SG=$('#ldsg');SG.innerHTML='';$('#ldsh').hidden=!shs.length;shs.forEach(u=>{const w=document.createElement('div');w.className='shf';const i=document.createElement('img');i.src=u;i.alt='';i.loading='lazy';w.onclick=()=>{const o=document.createElement('div');o.className='ntc shv';const b=document.createElement('img');b.src=u;o.append(b);o.onclick=()=>o.remove();document.body.append(o)};w.append(i);SG.append(w)});
- const g=grp(x),eps=LDA.filter(([y])=>y!==x&&grp(y)===g).sort((a,b)=>lnum(a[0])-lnum(b[0])),E=$('#lde');E.innerHTML='';$('#ldeh').hidden=!eps.length;{const M=$('#ldm');M.innerHTML='';[x.series?'📺 '+x.series:'',epBadge(x)?'🏷 '+epBadge(x):'',(serTotal(x)>1?'🎞 মোট '+bn(serTotal(x))+'টি পর্ব':'')].filter(Boolean).forEach(t=>{const i=document.createElement('i');i.textContent=t;M.append(i)})}
+ const g=grp(x),eps=LDA.filter(([y])=>y!==x&&grp(y)===g).sort((a,b)=>lnum(a[0])-lnum(b[0])),E=$('#lde');E.innerHTML='';$('#ldeh').hidden=!eps.length;{const M=$('#ldm');M.innerHTML='';[x.series?'📺 '+x.series:'',epBadge(x)?'🏷 '+epBadge(x):''].filter(Boolean).forEach(t=>{const i=document.createElement('i');i.textContent=t;M.append(i)})}
  eps.forEach(([y,kk])=>{const b=document.createElement('button');b.className='btn g mini';b.textContent=y.title||y.n;b.onclick=()=>ldOpen(y,kk);E.append(b)});
- const go=()=>{$l.hidden=true;ourOpen(x,k);startW(x,k);{const q=L('seen',{});q[lkey(x)]=1;S('seen',q);markCard(lkey(x))}tel('watch',{k:lkey(x),t:nm})};$('#ldpl').onclick=$('#ldgo').onclick=go;$l.hidden=false;$l.scrollTop=0}
-$('#ldx').onclick=()=>{$('#ld').hidden=true};
+ const go=()=>{$l.hidden=true;ourOpen(x,k);startW(x,k);{const q=L('seen',{});q[lkey(x)]=1;S('seen',q);markCard(lkey(x))}tel('watch',{k:lkey(x),t:nm})};$('#ldpl').onclick=$('#ldgo').onclick=go;ldInfo(x,k);$l.hidden=false;$l.scrollTop=0}
+$('#ldx').onclick=()=>{$('#ld').hidden=true;if(LDVU){LDVU();LDVU=null}};
 $('#fbs').onclick=async()=>{const t=$('#fbx').value.trim();if(!t)return toast('কিছু লিখুন');if(!FB)return toast('অ্যাডমিন সংযোগ এখনো চালু হয়নি');
  try{const u=await FB.ready;await FB.db.collection('feedback').add({uid:u.uid,name:L('un',''),type:$('#fbt').value,text:t.slice(0,1000),at:Date.now(),done:false});$('#fbx').value='';toast('পাঠানো হয়েছে, ধন্যবাদ!')}catch{toast('পাঠানো যায়নি, পরে চেষ্টা করুন')}};
 
@@ -1906,5 +1942,48 @@ if(!pfDone())setTimeout(()=>{if(pfDone())return;const o=document.createElement('
 .nt3b{transform:translateZ(46px);position:relative;overflow:hidden;width:100%;border:0;border-radius:18px;padding:15px;font:inherit;font-size:16.5px;font-weight:800;color:#2a1700;cursor:pointer;background:linear-gradient(180deg,#fde68a,#fbbf24 50%,#f59e0b);box-shadow:0 12px 28px rgba(251,191,36,.45),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.14);transition:transform .15s}
 .nt3b:active{transform:translateZ(30px) scale(.97)}
 .nt3b::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:nt3s 3s ease-in-out infinite}
+</style>
+<style>
+/* ===== ডিটেইল পেজ: পোস্টার ব্যাজ, স্ট্যাটাস, সময়সূচি, তথ্য, ভোট ===== */
+#ldov{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ov{position:absolute;padding:6px 13px;font:800 12.5px/1.2 system-ui,sans-serif;color:#fff;letter-spacing:.3px;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.ov.q{top:12px;right:12px;border-radius:8px;background:linear-gradient(135deg,#1e3a8a,#172554);border:1px solid rgba(147,197,253,.35)}
+.ov.s{top:12px;left:12px;border-radius:8px;background:linear-gradient(135deg,#ec4899,#be185d)}
+.ov.l{left:0;bottom:0;border-radius:0 14px 0 0;background:linear-gradient(135deg,#65a30d,#3f6212)}
+.ov.t{right:0;bottom:0;border-radius:14px 0 0 0;background:linear-gradient(135deg,#ef4444,#b91c1c);text-transform:uppercase}
+#ldst{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+#ldst i{font-style:normal;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;color:#e8ecf8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#ldst i.on{color:#6ee7b7;border-color:rgba(52,211,153,.5);background:rgba(16,185,129,.16)}
+#ldst i.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#10b981;animation:nwp 1.6s infinite}
+#ldst i.end{color:#fcd34d;border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.14)}
+#ldst i.ok{color:#93c5fd;border-color:rgba(96,165,250,.5);background:rgba(59,130,246,.15)}
+#ldsc{padding:14px 16px;border-radius:22px;margin:0 0 14px;background:linear-gradient(150deg,rgba(124,92,255,.24),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#ldsc b{display:block;font-size:15.5px;margin-bottom:10px;color:#fff}
+.dyr{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dyr span{text-align:center;padding:9px 0;border-radius:12px;font-size:12px;font-weight:700;color:#8b95b3;background:rgba(255,255,255,.06)}
+.dyr span.on{color:#1a1200;background:linear-gradient(180deg,#fde68a,#f59e0b);box-shadow:0 6px 14px rgba(251,191,36,.35)}
+.dyr span.today{outline:2px solid #fff;outline-offset:1px}
+#ldsc small{display:block;margin-top:10px;color:#d6dbea;font-size:13.5px}
+#ldig{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin:0 0 14px}#ldig:empty{display:none}
+.ig{padding:12px 8px;text-align:center;border-radius:18px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14)}
+.ig small{display:block;color:#8b95b3;font-size:12px;margin-bottom:4px}.ig b{display:block;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.ig.t b{color:#fb923c}.ig.l b{color:#fde047}.ig.q b{color:#22d3ee}
+#ldtr{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 12px;padding:14px;border-radius:18px;font-weight:700;color:#67e8f9!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(34,211,238,.35)!important;box-shadow:none!important;text-shadow:none!important}
+.vsm{display:flex;align-items:center;gap:12px;padding:18px;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14)}
+.vsm b{font-size:42px;font-weight:800;line-height:1;background:linear-gradient(90deg,#fff,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.vsm span{flex:1;font-weight:700;font-size:16px;color:#e8ecf8}
+.vsm em{font-style:normal;font-size:12px;color:#6ee7b7;display:inline-flex;align-items:center;gap:6px}
+.vsm u{width:8px;height:8px;border-radius:50%;background:#10b981;animation:nwp 1.6s infinite}
+.vbar{display:flex;height:10px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.1);margin:12px 0 8px}.vbar i{display:block;height:100%;transition:width .5s}
+.vtx{margin:0 2px 12px!important;font-size:14px;color:#c3c8d6!important}
+.vo{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 16%,transparent),rgba(255,255,255,.03));color:#f4f6fb;font:inherit;transition:transform .15s,box-shadow .2s}
+.vo:active{transform:scale(.98)}
+.vo s{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--c);display:grid;place-items:center;text-decoration:none}
+.vo.on s{background:var(--c)}.vo.on s::after{content:"✓";color:#06281c;font-weight:900;font-size:16px}
+.vo.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent),0 10px 24px rgba(0,0,0,.35)}
+.vo .ve{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.vo div{flex:1;min-width:0}.vo b{display:block;font-size:16px}.vo small{color:#aab4d0;font-size:13px}
+.vo em{font-style:normal;font-weight:800;min-width:38px;text-align:center;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 28%,transparent)}
+.vh{display:block;text-align:center;color:#8b95b3;margin:6px 0 4px}
 </style>
 </body></html>
