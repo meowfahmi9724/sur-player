@@ -1275,9 +1275,14 @@ setInterval(()=>{const w=CURW;if(!w)return;let p=false;try{if(w.v){p=!!(cur&&cur
  if(p){w.s++;if(w.s-w.f>=60)flushW()}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushW()});addEventListener('pagehide',flushW);
 $('#mvx').addEventListener('click',()=>{flushW();CURW=null});
+/* বিস্তারিত ও স্ক্রিনশট: নিজের থাকলে সেটাই; না থাকলে একই সিরিজের (আগে একই সিজনের) সবচেয়ে পুরনো পর্বের থেকে অটো আসে */
+const okv=v=>Array.isArray(v)?v.length>0:!!(v&&String(v).trim());
+function ownF(y,f){const a=(ADMD[lkey(y)]||{})[f];return okv(a)?a:okv(y[f])?y[f]:''}
+function serF(x,f){const o=ownF(x,f);if(okv(o))return o;const g=grp(x),sn=seasonOf(x);let b=null;
+ LDA.forEach(([y])=>{if(y===x||grp(y)!==g)return;const v=ownF(y,f);if(!okv(v))return;const s=seasonOf(y)===sn?0:1,at=y.at||0;if(!b||s<b.s||(s===b.s&&at<b.at))b={v,s,at}});return b?b.v:''}
 function ldOpen(x,k){if(k.ia)arcMeta(k.ia).catch(()=>{});const nm=x.title||x.n||'ভিডিও',$l=$('#ld');$('#ldi').src=k.im;$('#ldbg').style.backgroundImage=k.im?'url("'+String(k.im).replace(/"/g,'%22')+'")':'';$('#ldt').textContent=nm;$('#lds').textContent=x.series||'';
- $('#ldd').textContent=(ADMD[lkey(x)]||{}).desc||x.desc||'বিস্তারিত শীঘ্রই যোগ হবে।';
- const shs=(ADMD[lkey(x)]||{}).shots||x.shots||[],SG=$('#ldsg');SG.innerHTML='';$('#ldsh').hidden=!shs.length;shs.forEach(u=>{const w=document.createElement('div');w.className='shf';const i=document.createElement('img');i.src=u;i.alt='';i.loading='lazy';w.onclick=()=>{const o=document.createElement('div');o.className='ntc shv';const b=document.createElement('img');b.src=u;o.append(b);o.onclick=()=>o.remove();document.body.append(o)};w.append(i);SG.append(w)});
+ $('#ldd').textContent=serF(x,'desc')||'বিস্তারিত শীঘ্রই যোগ হবে।';
+ const shs=serF(x,'shots')||[],SG=$('#ldsg');SG.innerHTML='';$('#ldsh').hidden=!shs.length;shs.forEach(u=>{const w=document.createElement('div');w.className='shf';const i=document.createElement('img');i.src=u;i.alt='';i.loading='lazy';w.onclick=()=>{const o=document.createElement('div');o.className='ntc shv';const b=document.createElement('img');b.src=u;o.append(b);o.onclick=()=>o.remove();document.body.append(o)};w.append(i);SG.append(w)});
  const g=grp(x),eps=LDA.filter(([y])=>y!==x&&grp(y)===g).sort((a,b)=>lnum(a[0])-lnum(b[0])),E=$('#lde');E.innerHTML='';$('#ldeh').hidden=!eps.length;{const M=$('#ldm');M.innerHTML='';[x.series?'📺 '+x.series:'',epBadge(x)?'🏷 '+epBadge(x):''].filter(Boolean).forEach(t=>{const i=document.createElement('i');i.textContent=t;M.append(i)})}
  eps.forEach(([y,kk])=>{const b=document.createElement('button');b.className='btn g mini';b.textContent=y.title||y.n;b.onclick=()=>ldOpen(y,kk);E.append(b)});
  const go=()=>{$l.hidden=true;ourOpen(x,k);startW(x,k);{const q=L('seen',{});q[lkey(x)]=1;S('seen',q);markCard(lkey(x))}tel('watch',{k:lkey(x),t:nm})};$('#ldpl').onclick=$('#ldgo').onclick=go;ldInfo(x,k);$l.hidden=false;$l.scrollTop=0}
